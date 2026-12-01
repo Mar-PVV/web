@@ -75,6 +75,7 @@ web/
 │   ├── exercicis.js    munta la pàgina d'activitats
 │   ├── test.js         fa funcionar el test de límits
 │   ├── funcions-trossos.css, funcions-trossos.js  l'aplicatiu de funcions a trossos
+│   ├── nadal.css, nadal.js  tema de Nadal (1 des.–10 gen.): neu, llumetes, cursor d'arbre i interruptor a la capçalera
 │   ├── decimal-fraccio.css, decimal-fraccio.js  l'aplicatiu de decimal a fracció
 │   │                   (el CSS també té els estils comuns de tots els aplicatius)
 │   ├── suma-resta-fraccions.css, suma-resta-fraccions.js  l'aplicatiu de suma i resta
@@ -502,3 +503,14 @@ Tot es calcula al navegador: no es desa ni s'envia res.
 Els criteris són a l'objecte `CRITERIS` al principi de `assets/calculadora-notes.js`
 (si canvien, cal tocar també el text de «Com es calcula?» de l'HTML).
 Prova: `node proves/prova-calculadora-notes.js`.
+
+## Tema de Nadal (`assets/nadal.css`, `assets/nadal.js`)
+
+- Enllaçat al `<head>` de les pàgines de l'alumnat (portada, ESO, batxillerat, exercicis i
+  aplicatius). No es posa a /tutoria, /distribucions ni /acta (decisió de la Mar).
+- S'activa sol de l'1 de desembre al 10 de gener (`FI_GENER` a `nadal.js`); fora d'aquestes
+  dates no fa res. Per provar-lo, afegeix `?nadal=1` a l'adreça.
+- Neu (canvas), llumetes a la capçalera i a les targetes, cursor d'arbre (només amb ratolí).
+- Botó «Nadal» a la capçalera per apagar-lo; l'elecció es desa al navegador (`localStorage`).
+- Amb «reduir el moviment» activat, no neva i les llumetes no fan pampallugues.
+- Per posar-lo en una pàgina nova, copia les dues línies de `nadal.css` i `nadal.js` del `<head>`.
