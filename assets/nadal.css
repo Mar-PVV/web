@@ -52,12 +52,6 @@
 html.nadal .capcalera { position: sticky; }
 .nadal-garlanda.g-capcalera { top: calc(100% - 4px); }
 
-/* títols: la garlanda va sota el text */
-html.nadal .hero h1, html.nadal .titol-curs h1 { position: relative; }
-.nadal-garlanda.g-titol { top: 100%; margin-top: 2px; }
-html.nadal .hero h1 { margin-bottom: 26px; }
-html.nadal .titol-curs h1 { margin-bottom: 20px; }
-
 /* targetes: la garlanda creua la part de dalt */
 html.nadal .tria-card, html.nadal .tema-targeta, html.nadal .tema { position: relative; }
 .nadal-garlanda.g-targeta { top: 0; }

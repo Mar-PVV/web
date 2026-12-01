@@ -67,30 +67,12 @@
     return g;
   }
 
-  // amplada i posició del text d'un títol (centrat o no)
-  function garlandaTitol(h1) {
-    const g = garlanda(h1, 'g-titol', { pas: 26, caiguda: 4 });
-    g.amplada = () => {
-      const r = document.createRange();
-      r.setStart(h1, 0); r.setEndBefore(g.span);     // només el text, sense la garlanda
-      const rects = Array.from(r.getClientRects()), caixa = h1.getBoundingClientRect();
-      if (!rects.length) return h1.clientWidth;
-      const ultima = rects.filter(x => Math.abs(x.bottom - rects[rects.length - 1].bottom) < 4);
-      const esq = Math.min(...ultima.map(x => x.left)), dre = Math.max(...ultima.map(x => x.right));
-      g.span.style.left = (esq - caixa.left) + 'px';
-      return Math.max(60, dre - esq);
-    };
-    g.ampAnt = null;
-    dibuixa(g);
-  }
-
   function posaGarlandes() {
     const cap = document.querySelector('.capcalera');
     if (cap) {
       const g = garlanda(cap, 'g-capcalera', { pas: 46, caiguda: 9 });
       g.amplada = () => cap.clientWidth;
     }
-    document.querySelectorAll('.hero h1, .titol-curs h1').forEach(garlandaTitol);
     document.querySelectorAll('.tria-card, .tema-targeta, .tema').forEach(el =>
       garlanda(el, 'g-targeta', { pas: 30, caiguda: 5 }));
   }
