@@ -385,7 +385,9 @@ fa servir `../assets/estil.css` per a la capçalera i el peu de la web.
   (es mira lloc a lloc: a 2 quadres o menys, també en diagonal i a l'altra banda d'un passadís estret).
 - **Revisió:** avisa de restriccions que no es compleixen, de parelles que ja han segut juntes i
   d'alumnes que repeteixen taula respecte a les distribucions desades anteriors.
-- **Projecta a classe:** pantalla completa des de la pissarra; cada clic (o espai / fletxa) destapa
+- **Vistes:** «des del fons» posa la pissarra a dalt i «des de la pissarra» la posa a baix (a la pantalla,
+  al PDF i a la projecció). Si cal, l'aula es gira 180°, sigui on sigui la pissarra a la quadrícula.
+- **Projecta a classe:** pantalla completa amb la vista de l'alumnat (des del fons, pissarra a dalt); cada clic (o espai / fletxa) destapa
   on seu un alumne, en ordre aleatori.
 - **Mai** pugis al repo cap CSV amb noms d'alumnes: el repo és públic.
 - **Tutorial:** `distribucions/tutorial/` té el vídeo (`tutorial-distribucions.mp4`, fet amb un grup inventat), la imatge de portada i la pàgina que el mostra.

@@ -250,7 +250,7 @@ const boxF = f=>({x:f.x,y:f.y,W:f.w,H:1});
 // ---------- Estat ----------
 let db=null, downloads=null, userId=null, dbOk=false;
 let groups={}, gid=null;
-let drafts={}, currentId=null, view="fons", selected=null, delConfirm=false, gDelConfirm=false;
+let drafts={}, currentId=null, view="pissarra", selected=null, delConfirm=false, gDelConfirm=false;
 let mode="main"; // main | wizard | start
 const MODE="web";   // app (Claude) · local (fitxer amb memòria al navegador) · web (no desa res)
 let unsaved=false;
@@ -377,6 +377,12 @@ function clickChip(name){
 // ---------- Dibuix del plànol ----------
 const PASTELS=["--p1","--p2","--p3","--p4"];
 function tableColor(aula,t){ const band=Math.min(3,Math.floor((t.x+t.w)/(aula.cols/3+0.01))); return `var(${PASTELS[(band)%4]})`; }
+// Vistes: des del fons, la pissarra queda a dalt; des de la pissarra, queda a baix.
+// Si a la quadrícula guardada la pissarra no és on toca per a la vista demanada, es gira l'aula 180°.
+function girar(aula, vista){
+  const abaix = !aula.pissarra || (aula.pissarra.y + .5 > aula.rows/2);
+  return vista==="fons" ? abaix : !abaix;
+}
 function makeRect(aula, rotated){ return (x,y,w,h)=>{ if(rotated){ x=aula.cols-x-w; y=aula.rows-y-h; } return {left:x/aula.cols*100+"%",top:y/aula.rows*100+"%",width:w/aula.cols*100+"%",height:h/aula.rows*100+"%"}; }; }
 function sizePlan(plan, aula){
   plan.style.aspectRatio=`${aula.cols}/${aula.rows}`;
@@ -388,7 +394,7 @@ function sizePlan(plan, aula){
   plan.style.backgroundSize=`${100/aula.cols}% ${100/aula.rows}%`;
 }
 function renderPlan(plan, d, an){
-  const g=G(), aula=g.aula, rect=makeRect(aula,view==="pissarra"); plan.textContent=""; sizePlan(plan,aula);
+  const g=G(), aula=g.aula, rect=makeRect(aula,girar(aula,view)); plan.textContent=""; sizePlan(plan,aula);
   const fix=new Set(d.fixats||[]), front=new Set(g.davant);
   if(aula.pissarra){ const f=aula.pissarra, e=el("div",{class:"furn",text:"Pissarra"}); Object.assign(e.style,rect(f.x,f.y,f.w,1)); plan.append(e); }
   if(aula.prof){ const f=aula.prof, e=el("div",{class:"furn",text:"Taula professor/a"}); Object.assign(e.style,rect(f.x,f.y,f.w,1)); plan.append(e); }
@@ -412,10 +418,10 @@ function renderPlan(plan, d, an){
 }
 
 // ---------- Projecció a classe ----------
-// Pantalla completa amb la vista des de la pissarra. Cada clic a «Següent» (o espai / fletxa dreta) destapa on seu un alumne.
+// Pantalla completa amb la vista que té l'alumnat (des del fons, pissarra a dalt). Cada clic a «Següent» (o espai / fletxa dreta) destapa on seu un alumne.
 function projecta(){
   const g=G(), d=drafts[currentId]||g.dists[currentId]; if(!d) return;
-  const aula=g.aula, rect=makeRect(aula,true);
+  const aula=g.aula, rect=makeRect(aula,girar(aula,"fons"));
   const ordre=SEATS.filter(s=>d.seients[s.id]).map(s=>s.id).sort(()=>Math.random()-.5);
   let fets=0;
   const plan=el("div",{class:"plan proj-plan"}); sizePlan(plan,aula); plan.style.maxWidth=`calc((100dvh - 165px) * ${aula.cols} / ${aula.rows})`;
@@ -510,7 +516,7 @@ function renderMain(){
   // botons de distribuir al costat del plànol, perquè es vegin amb l'aula sencera
   selbar.append(el("span",{class:"selbar-accions"},
     el("button",{class:"primary",text:"✨ Proposa distribució",title:"Omple els llocs no fixats respectant les restriccions i evitant repetir parelles",onclick:propose}),
-    el("button",{text:"📽 Projecta a classe",title:"Pantalla completa, des de la pissarra: cada clic destapa on seu un alumne",onclick:projecta}),
+    el("button",{text:"📽 Projecta a classe",title:"Pantalla completa, amb la vista de l'alumnat (pissarra a dalt): cada clic destapa on seu un alumne",onclick:projecta}),
     el("button",{text:"Buida l'aula",onclick:()=>{ const dd=ensureDraft(); const f=new Set(dd.fixats||[]); for(const s of Object.keys(dd.seients)) if(!f.has(s)) delete dd.seients[s]; selected=null; render(); }})));
   const plan=el("div",{class:"plan",id:"plan"}); renderPlan(plan,d,an);
   const left=el("section",{class:"card"},selbar,el("div",{class:"planscroll"},plan),
@@ -757,7 +763,7 @@ function pdfPageOps(g,d,v){
   const k=Math.min((PW-80)/aula.cols,(PH-top-bottom)/aula.rows), ox=(PW-aula.cols*k)/2, oy=top;
   const ops=["0 G 0 g 1 w"];
   const txt=(s,x,yTop,size,bold,align)=>{ if(!s) return; const w=textW(s,size,bold); const xx=align==="center"?x-w/2:align==="right"?x-w:x; ops.push(`BT /${bold?"F2":"F1"} ${size.toFixed(2)} Tf ${xx.toFixed(2)} ${(PH-yTop).toFixed(2)} Td ${pdfStr(s)} Tj ET`); };
-  const R=(x,y,w,h)=>{ if(v==="pissarra"){x=aula.cols-x-w;y=aula.rows-y-h;} return [ox+x*k,oy+y*k,w*k,h*k]; };
+  const rot=girar(aula,v); const R=(x,y,w,h)=>{ if(rot){x=aula.cols-x-w;y=aula.rows-y-h;} return [ox+x*k,oy+y*k,w*k,h*k]; };
   const box=(r,s,maxSize)=>{ ops.push(`${r[0].toFixed(2)} ${(PH-r[1]-r[3]).toFixed(2)} ${r[2].toFixed(2)} ${r[3].toFixed(2)} re S`); if(s){ let size=maxSize; const w=textW(s,size); if(w>r[2]-6) size=Math.max(5,size*(r[2]-6)/w); txt(s,r[0]+r[2]/2,r[1]+r[3]/2+size*.35,size,false,"center"); } };
   const fs=Math.max(7,Math.min(13,k*.42));
   txt("Distribució de l'alumnat · "+g.nom,PW/2,58,24,true,"center");
@@ -861,7 +867,7 @@ function renderWizard(){
     newDist(); };
   v.append(el("section",{class:"card",style:"margin-top:14px"},
     el("h3",{text:"Com estan situades les taules?"}),
-    el("p",{class:"note",text:"Tria el model que s'assembli més a la teva aula i ajusta'l: arrossega taules, afegeix-ne amb la paleta (toca un quadre buit) o esborra-les. La quadrícula es veu des del fons de l'aula. Mou també la pissarra i la taula del professorat al seu lloc."}),
+    el("p",{class:"note",text:"Tria el model que s'assembli més a la teva aula i ajusta'l: arrossega taules, afegeix-ne amb la paleta (toca un quadre buit) o esborra-les. La quadrícula es veu des de la pissarra, mirant cap a l'alumnat (la pissarra queda a baix). Mou també la pissarra i la taula del professorat al seu lloc."}),
     el("div",{class:"rows",style:"margin-top:10px"},el("h2",{text:"Models"}),presets),
     el("div",{class:"rows",style:"margin-top:10px"},el("h2",{text:"Eines"}),palette),
     el("div",{class:"edgrid",style:"margin-top:12px"},
