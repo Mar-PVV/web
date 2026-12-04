@@ -514,7 +514,9 @@ Prova: `node proves/prova-calculadora-notes.js`.
 
 `calculadora-notes-eso.html` (+ `assets/calculadora-notes-eso.js`; fa servir el mateix
 `assets/calculadora-notes.css`), enllaçada amb una targeta a sota dels temes de `eso.html`.
-Mateixes pestanyes, arrodoniment i «Quina nota necessito?» que la de batxillerat.
+Mateixes pestanyes i arrodoniment que la de batxillerat, però en lloc de la nota arrodonida
+mostra l'**assoliment** (NA < 5, AS 5-6, AN 7-8, AE 9-10, sobre la nota arrodonida) i a
+«Quina nota necessito?» es tria AS, AN o AE.
 
 - **Nota d'un trimestre:** examen 1 (×1) i examen 2 (×2) fan el 80 %; el treball de
   classe, el 20 %. El treball es pot posar com una sola nota o «tasca a tasca»: l'alumne

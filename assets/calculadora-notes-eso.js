@@ -75,7 +75,14 @@
     return { buides, cal };
   }
 
-  const Notes = { CRITERIS, arrodoneix, llindar, talla, coeficientsTrimestre,
+  /* Assoliment de 3r d'ESO a partir de la nota arrodonida:
+     NA per sota de 5, AS 5 i 6, AN 7 i 8, AE 9 i 10. */
+  function assoliment(x) {
+    const n = arrodoneix(x);
+    return n < 5 ? 'NA' : n < 7 ? 'AS' : n < 9 ? 'AN' : 'AE';
+  }
+
+  const Notes = { CRITERIS, arrodoneix, assoliment, llindar, talla, coeficientsTrimestre,
     coeficientsFinal, nota, necessita };
   if (typeof module !== 'undefined' && module.exports) module.exports = Notes;
   if (typeof document === 'undefined') return;
@@ -111,11 +118,12 @@
 
   // selectors d'objectiu
   ['t-objectiu', 'f-objectiu'].forEach(id => {
-    $(id).innerHTML = '<option value="5">un 5 (aprovar)</option>'
-      + [6, 7, 8, 9, 10].map(n => `<option value="${n}">un ${n}</option>`).join('');
+    $(id).innerHTML = '<option value="5">un AS (aprovar)</option>'
+      + '<option value="7">un AN</option><option value="9">un AE</option>';
   });
   $('t-objectiu').value = '7';
   $('f-objectiu').value = '5';
+  const NIVELLS = { 5: 'AS', 7: 'AN', 9: 'AE' };
 
   // pestanyes (amb #final a l'adreça, per poder-hi enllaçar)
   const pestanyes = [['pes-trimestre', 'panell-trimestre'], ['pes-final', 'panell-final']];
@@ -187,7 +195,7 @@
     const r = nota(coef, valors);
     if (r) {
       $(pre + '-exacta').textContent = mostra(r.nota);
-      $(pre + '-arrodonida').textContent = arrodoneix(r.nota);
+      $(pre + '-arrodonida').textContent = assoliment(r.nota);
       caixa.classList.add('cn-amb-nota');
       if (r.provisional) {
         const falten = valors.map((v, i) => (v === null ? noms[i].nom : null)).filter(Boolean);
@@ -201,7 +209,7 @@
 
     const obj = Number($(pre + '-objectiu').value);
     const n = necessita(coef, valors, obj);
-    const fita = `un ${obj}${quin}`;
+    const fita = `un ${NIVELLS[obj]}${quin}`;
     if (n.cap) {
       nec.innerHTML = 'Ja tens totes les notes. Deixa en blanc la que encara no tens i et diré quina necessites.';
     } else {
@@ -211,7 +219,7 @@
         nec.innerHTML = `Ja tens assegurat ${fita}, encara que treguis un 0 ${on}.`;
       } else if (n.impossible) {
         nec.innerHTML = `No hi arribes: encara que treguis un 10 ${on}, la nota seria `
-          + `<strong>${mostra(n.max)}</strong> (arrodonida, ${n.maxArrodonida}).`;
+          + `<strong>${mostra(n.max)}</strong> (${assoliment(n.max)}).`;
       } else {
         nec.innerHTML = `Per treure ${fita} necessites com a mínim un `
           + `<strong>${mostra(n.cal)}</strong> ${on}${totes}.`;

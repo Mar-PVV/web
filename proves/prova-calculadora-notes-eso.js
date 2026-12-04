@@ -11,6 +11,10 @@ const eq = (a, b, que) => {
 [[4.99, 4], [5, 5], [5.74, 5], [5.75, 6], [6.75, 7], [9.75, 10], [10, 10]]
   .forEach(([x, r]) => eq(N.arrodoneix(x), r, 'arrodoneix ' + x));
 
+// assoliment a partir de la nota arrodonida: NA < 5, AS 5-6, AN 7-8, AE 9-10
+[[0, 'NA'], [4.99, 'NA'], [5, 'AS'], [6.74, 'AS'], [6.75, 'AN'], [8.74, 'AN'], [8.75, 'AE'], [10, 'AE']]
+  .forEach(([x, r]) => eq(N.assoliment(x), r, 'assoliment ' + x));
+
 // una sola nota de treball: (E1 + 2·E2)/3 · 0,8 + TC · 0,2
 const c = N.coeficientsTrimestre(null);
 eq(c.reduce((a, b) => a + b, 0), 1, 'coeficients sumen 1');
