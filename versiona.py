@@ -78,6 +78,6 @@ versions = {n: empremta(n)
               "repas-racionals.css", "repas-racionals.js",
               "polinomis.css", "suma-resta-polinomis.js", "multiplica-polinomis.js", "factor-comu.js", "identitats-notables.js", "monomis-polinomis.js", "repas-polinomis.css", "repas-polinomis.js",
               "funcions-trossos.css", "funcions-trossos.js", "nadal.css", "nadal.js",
-              "calculadora-notes.css", "calculadora-notes.js")}
+              "calculadora-notes.css", "calculadora-notes.js", "calculadora-notes-eso.js")}
 tocats = posa(versions)
 print("  · " + (", ".join(tocats) if tocats else "cap canvi"))

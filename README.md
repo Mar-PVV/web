@@ -59,6 +59,7 @@ web/
 ├── test-limits.html    test ràpid de límits (1r BTX, tema 1)
 ├── funcions-trossos.html  aplicatiu: dibuixar funcions definides a trossos (1r BTX, tema 2)
 ├── calculadora-notes.html  calculadora de la nota de trimestre i final (1r BTX), enllaçada des de batx.html
+├── calculadora-notes-eso.html  calculadora de notes de 3r ESO (+ assets/calculadora-notes-eso.js; CSS compartit), enllaçada des de eso.html
 ├── distribucions/
 │   ├── index.html      eina per a docents: distribucions de l'aula (/distribucions)
 │   └── tutorial/       vídeo tutorial de l'eina (/distribucions/tutorial)
@@ -508,6 +509,21 @@ Tot es calcula al navegador: no es desa ni s'envia res.
 Els criteris són a l'objecte `CRITERIS` al principi de `assets/calculadora-notes.js`
 (si canvien, cal tocar també el text de «Com es calcula?» de l'HTML).
 Prova: `node proves/prova-calculadora-notes.js`.
+
+### Calculadora de notes de 3r d'ESO
+
+`calculadora-notes-eso.html` (+ `assets/calculadora-notes-eso.js`; fa servir el mateix
+`assets/calculadora-notes.css`), enllaçada amb una targeta a sota dels temes de `eso.html`.
+Mateixes pestanyes, arrodoniment i «Quina nota necessito?» que la de batxillerat.
+
+- **Nota d'un trimestre:** examen 1 (×1) i examen 2 (×2) fan el 80 %; el treball de
+  classe, el 20 %. El treball es pot posar com una sola nota o «tasca a tasca»: l'alumne
+  afegeix tasques (nom opcional, nota i pes; pes en blanc = 1) i el 20 % es reparteix
+  segons el pes.
+- **Nota final:** 1r ×1, 2n ×2, 3r ×3, amb les notes sense arrodonir.
+
+Criteris a `CRITERIS` al principi de `assets/calculadora-notes-eso.js`.
+Prova: `node proves/prova-calculadora-notes-eso.js`.
 
 ## Tema de Nadal (`assets/nadal.css`, `assets/nadal.js`)
 

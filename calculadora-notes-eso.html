@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de notes · 3r d'ESO · Matemàtiques · INS Pere Vives</title>
+<meta name="description" content="Calcula la nota de cada trimestre i la final de Matemàtiques de 3r d'ESO a partir dels exàmens i el treball de classe.">
+<link rel="icon" href="assets/icona-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icona-180.png">
+<meta name="apple-mobile-web-app-title" content="Matemàtiques">
+<meta name="theme-color" content="#39698C">
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estil.css?v=909bea76">
+<link rel="stylesheet" href="assets/nadal.css?v=7e63c5c9">
+<script src="assets/nadal.js?v=87b480f2"></script>
+<link rel="stylesheet" href="assets/calculadora-notes.css?v=88a32f87">
+</head>
+<body data-curs="3eso">
+
+<header class="capcalera">
+  <div class="embolcall">
+    <a class="marca" href="index.html">
+      <img src="assets/logo.png" alt="INS Pere Vives">
+      <span class="marca-text">
+        <span class="marca-titol">Matemàtiques · INS Pere Vives</span>
+        <span class="marca-sub">Mar Vidal Segura · Curs 2026-27</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Inici</a>
+      <a href="eso.html" aria-current="page">3r d'ESO</a>
+      <a href="batx.html">1r de batxillerat</a>
+    </nav>
+  </div>
+</header>
+
+<main class="embolcall">
+  <a class="cn-torna" href="eso.html">← Tornar a 3r d'ESO</a>
+  <div class="titol-curs">
+    <h1>Calculadora de notes</h1>
+    <p>Calcula la nota d'un trimestre o la nota final, i mira quina nota necessites per arribar on vols.</p>
+  </div>
+
+  <div class="cn-pestanyes" role="tablist" aria-label="Què vols calcular">
+    <button type="button" role="tab" id="pes-trimestre" aria-controls="panell-trimestre" aria-selected="true">Nota d'un trimestre</button>
+    <button type="button" role="tab" id="pes-final" aria-controls="panell-final" aria-selected="false">Nota final</button>
+  </div>
+
+  <!-- ── Nota d'un trimestre ─────────────────────────────────────────── -->
+  <section class="cn-panell" id="panell-trimestre" role="tabpanel" aria-labelledby="pes-trimestre">
+    <div class="cn-caixa cn-entrada">
+      <h2>Les teves notes del trimestre</h2>
+      <p class="cn-ajuda">Escriu-les amb decimals si en tenen (6,75). Deixa en blanc les que encara no tens.</p>
+      <div class="cn-bloc">
+        <div class="cn-bloc-cap"><span>Exàmens</span><span class="cn-pes">80 %</span></div>
+        <div class="cn-fila"><label for="ex1">Examen 1 <span class="cn-x">val ×1</span></label><input id="ex1" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+        <div class="cn-fila"><label for="ex2">Examen 2 <span class="cn-x">val ×2</span></label><input id="ex2" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+      </div>
+      <div class="cn-bloc">
+        <div class="cn-bloc-cap"><span>Treball de classe</span><span class="cn-pes">20 %</span></div>
+        <div class="cn-tria" role="radiogroup" aria-label="Com vols posar el treball de classe">
+          <button type="button" role="radio" data-mode="nota" aria-checked="true">Una sola nota</button>
+          <button type="button" role="radio" data-mode="tasques" aria-checked="false">Tasca a tasca</button>
+        </div>
+        <div class="cn-fila" id="fila-tc"><label for="tc">Treball de classe</label><input id="tc" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+        <div class="cn-tasques" id="tasques-bloc" hidden>
+          <div class="cn-tasca-cap" aria-hidden="true"><span>Tasca</span><span>Nota</span><span>Pes</span><span></span></div>
+          <div id="tasques"></div>
+          <button type="button" class="cn-afegeix" id="afegeix">+ Afegeix una tasca</button>
+          <p class="cn-tasques-nota" id="tc-nota" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+    <div class="cn-columna">
+      <div class="cn-caixa cn-resultat" aria-live="polite">
+        <h2>Nota del trimestre</h2>
+        <div class="cn-xifres">
+          <div class="cn-xifra"><span class="cn-xifra-etiq">Sense arrodonir</span><span class="cn-xifra-num" id="t-exacta">—</span></div>
+          <div class="cn-xifra cn-xifra-gran"><span class="cn-xifra-etiq">Arrodonida</span><span class="cn-xifra-num" id="t-arrodonida">—</span></div>
+        </div>
+        <p class="cn-avis" id="t-avis" hidden></p>
+      </div>
+      <div class="cn-caixa cn-objectiu">
+        <h2>Quina nota necessito?</h2>
+        <div class="cn-vull">
+          <label for="t-objectiu">Vull treure al trimestre</label>
+          <select id="t-objectiu" class="cn-select"></select>
+        </div>
+        <p class="cn-necessito" id="t-necessito" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Nota final ──────────────────────────────────────────────────── -->
+  <section class="cn-panell" id="panell-final" role="tabpanel" aria-labelledby="pes-final" hidden>
+    <div class="cn-caixa cn-entrada">
+      <h2>Les notes dels trimestres</h2>
+      <p class="cn-ajuda">Escriu la nota de cada trimestre <strong>sense arrodonir</strong> (la calcules a l'altra pestanya). Deixa en blanc les que encara no tens.</p>
+      <div class="cn-bloc">
+        <div class="cn-fila"><label for="tr1">1r trimestre <span class="cn-x">val ×1</span></label><input id="tr1" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+        <div class="cn-fila"><label for="tr2">2n trimestre <span class="cn-x">val ×2</span></label><input id="tr2" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+        <div class="cn-fila"><label for="tr3">3r trimestre <span class="cn-x">val ×3</span></label><input id="tr3" type="text" inputmode="decimal" autocomplete="off" placeholder="—"></div>
+      </div>
+    </div>
+    <div class="cn-columna">
+      <div class="cn-caixa cn-resultat" aria-live="polite">
+        <h2>Nota final</h2>
+        <div class="cn-xifres">
+          <div class="cn-xifra"><span class="cn-xifra-etiq">Sense arrodonir</span><span class="cn-xifra-num" id="f-exacta">—</span></div>
+          <div class="cn-xifra cn-xifra-gran"><span class="cn-xifra-etiq">Arrodonida</span><span class="cn-xifra-num" id="f-arrodonida">—</span></div>
+        </div>
+        <p class="cn-avis" id="f-avis" hidden></p>
+      </div>
+      <div class="cn-caixa cn-objectiu">
+        <h2>Quina nota necessito?</h2>
+        <div class="cn-vull">
+          <label for="f-objectiu">Vull treure a la final</label>
+          <select id="f-objectiu" class="cn-select"></select>
+        </div>
+        <p class="cn-necessito" id="f-necessito" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <details class="cn-com">
+    <summary>Com es calcula?</summary>
+    <ul>
+      <li><strong>Exàmens:</strong> n'hi ha dos per trimestre; el primer val ×1 i el segon ×2.</li>
+      <li><strong>Trimestre:</strong> exàmens 80&nbsp;% i treball de classe 20&nbsp;%.</li>
+      <li><strong>Treball de classe:</strong> pots posar-hi directament una nota, o anar afegint les tasques amb el pes de cadascuna (una tasca de pes 2 compta el doble que una de pes 1).</li>
+      <li><strong>Nota final:</strong> amb les notes dels trimestres sense arrodonir; el 1r val ×1, el 2n ×2 i el 3r ×3.</li>
+      <li><strong>Arrodoniment:</strong> per sota de 5 la nota es trunca (3,75 → 3). A partir de 5, puja a l'enter següent si els decimals arriben a ,75 (6,8 → 7; 6,6 → 6).</li>
+      <li><strong>Quina nota necessito:</strong> deixa en blanc el que encara no tens. Si en falta més d'una, et dic la nota que hauries de treure a cadascuna (la mateixa a totes).</li>
+    </ul>
+  </details>
+
+  <div class="cn-peu-eines">
+    <button type="button" class="cn-boto-buida" id="buida">Esborra les notes</button>
+    <p class="cn-privadesa">Les notes només són en aquesta pantalla: no es desen ni s'envien enlloc. És una calculadora orientativa: la nota oficial és la que surt al butlletí.</p>
+  </div>
+</main>
+
+
+<footer class="peu">
+  <div class="embolcall">
+    <span>© Curs 2026-27 · <strong>Mar Vidal Segura</strong> · Departament de Matemàtiques · INS Pere Vives</span>
+    <span><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></span>
+  </div>
+</footer>
+
+<script src="assets/calculadora-notes-eso.js?v=e0b15a45"></script>
+</body>
+</html>

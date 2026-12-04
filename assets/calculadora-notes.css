@@ -1,4 +1,4 @@
-/* Calculadora de notes de 1r de batxillerat */
+/* Calculadora de notes (1r de batxillerat i 3r d'ESO) */
 
 .cn-torna {
   display: inline-block; margin-top: 22px;
@@ -113,9 +113,44 @@
 .cn-boto-buida:hover { background: var(--blau-fons); }
 .cn-privadesa { margin: 0; flex: 1; min-width: 240px; font-size: 13px; color: var(--tenue); }
 
+/* treball de classe tasca a tasca (3r d'ESO) */
+.cn-tasques { display: flex; flex-direction: column; gap: 6px; }
+.cn-tasca-cap, .cn-tasca {
+  display: grid; grid-template-columns: minmax(0, 1fr) 76px 64px 28px; gap: 8px; align-items: center;
+}
+.cn-tasca-cap span { font-size: 12px; color: var(--tenue); }
+.cn-tasca-cap span:nth-child(2), .cn-tasca-cap span:nth-child(3) { text-align: center; }
+#tasques { display: flex; flex-direction: column; gap: 6px; }
+.cn-tasca input {
+  width: 100%; box-sizing: border-box; padding: 7px 10px;
+  font: 500 15px var(--cos); color: var(--text);
+  border: 1.5px solid var(--vora); border-radius: var(--radi-petit); background: #FCFBF9;
+}
+.cn-tasca .cn-tasca-nota, .cn-tasca-pes input { text-align: center; font-weight: 600; font-size: 16px; }
+.cn-tasca-pes { display: flex; align-items: center; gap: 3px; color: var(--suau); font-weight: 600; }
+.cn-tasca-pes input { padding: 7px 4px; }
+.cn-tasca input:focus { outline: none; border-color: var(--blau); background: #fff; box-shadow: 0 0 0 3px var(--blau-fons); }
+.cn-tasca input.cn-malament { border-color: #B5473A; background: #FBEDEB; }
+.cn-tasca-treu {
+  width: 28px; height: 28px; border-radius: 50%; cursor: pointer;
+  border: 0; background: none; color: var(--tenue); font-size: 18px; line-height: 1;
+}
+.cn-tasca-treu:hover { background: #FBEDEB; color: #B5473A; }
+.cn-afegeix {
+  align-self: flex-start; margin-top: 4px;
+  font: 600 13px var(--titol); color: var(--blau); cursor: pointer;
+  background: var(--blau-fons); border: 0; border-radius: 20px; padding: 6px 14px;
+}
+.cn-afegeix:hover { background: #DCE8F1; }
+.cn-tasques-nota { margin: 4px 0 0; font-size: 14px; color: var(--suau); }
+.cn-tasques-nota:empty { display: none; }
+.cn-tasques-nota strong { font-family: var(--titol); font-size: 16px; color: var(--blau-fosc); }
+.cn-tasques-nota span { font-size: 13px; color: var(--tenue); }
+
 @media (max-width: 760px) {
   .cn-panell { grid-template-columns: 1fr; }
   .cn-pestanyes { display: flex; }
   .cn-pestanyes button { flex: 1; padding: 8px 10px; }
   .cn-caixa { padding: 16px; }
+  .cn-tasca-cap, .cn-tasca { grid-template-columns: minmax(0, 1fr) 64px 58px 28px; gap: 6px; }
 }
