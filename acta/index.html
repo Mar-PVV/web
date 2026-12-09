@@ -501,6 +501,8 @@ const BAT_CODES = {MA:"Matemàtiques",MCS:"Matemàtiques aplicades a les ciènci
   ANA:"Anatomia aplicada",MU:"Música",DA:"Dibuix artístic",EM:"Empresa i disseny de models de negoci",CTM:"Ciències de la terra i del medi ambient",FIL:"Filosofia",
   MP:"Matemàtiques aplicades a les ciències socials",ECO:"Economia",HMO:"Història del món contemporani",HAR:"Història de l'art",HFI:"Història de la filosofia",HIS:"Història",
   TR:"Treball de recerca",LC:"Llengua catalana i literatura",LE:"Llengua castellana i literatura",AN:"Llengua estrangera (anglès)",EF:"Educació física",FRA:"Francès"};
+// A les columnes Opt, el mateix codi pot voler dir una altra matèria (la Mar, 9/12/2026: a Opt, BI = Biomedicina i MA = Matemàtiques aplicades)
+const BAT_OPT = {BI:"Biomedicina", MA:"Matemàtiques aplicades"};
 // «MA1», «QU2»…: el número del final és el curs
 const batCode = c => BAT_CODES[c] || BAT_CODES[String(c).replace(/[12]$/,"")] || "";
 
@@ -884,11 +886,12 @@ function buildBat(T, allLines, warn){
   const guessed = [];
   const cols = used.map(d=>{
     let long = names[d.code] ? names[d.code].replace(/\s+/g," ") : "";
+    if (!long && !d.fixed && d.grp==="Opt" && BAT_OPT[d.code]){ long = BAT_OPT[d.code]; guessed.push(`${d.code} d'optativa = ${long}`); }
     if (!long && !d.fixed && batCode(d.code)){ long = batCode(d.code); guessed.push(`${d.code} = ${long}`); }
     const cn = canon(long) || canon(d.code);
     let label = d.fixed ? (cn ? LABEL[cn] : (long ? sentence(long) : d.code)) : (long ? sentence(long) : d.code);
     let short = d.fixed && cn ? SHORT[cn] : d.code;
-    if (!d.fixed && used.some(o=>!o.fixed && o!==d && o.block===d.block && o.code===d.code) && d.grp!==used.find(o=>!o.fixed && o.block===d.block && o.code===d.code).grp){
+    if (!d.fixed && !(d.grp==="Opt" && BAT_OPT[d.code] && !names[d.code]) && used.some(o=>!o.fixed && o!==d && o.block===d.block && o.code===d.code) && d.grp!==used.find(o=>!o.fixed && o.block===d.block && o.code===d.code).grp){
       label += ` (${({Opt:"optativa",Mod:"modalitat",Oblig:"obligatòria"})[d.grp]||d.grp.toLowerCase()})`; short += "·"+d.grp.slice(0,3); }
     if (both && d.block===minor){ label += d.block===1 ? " (1r)" : " (2n)"; short += d.block===1 ? "·1r" : "·2n"; }
     return {key:d.key, code:d.code, opt:false, canon:cn, label, short, long: long ? sentence(long) : (cn ? LABEL[cn] : d.code), block:d.block, fixed:d.fixed};
