@@ -891,6 +891,7 @@ function buildBat(T, allLines, warn){
     const cn = canon(long) || canon(d.code);
     let label = d.fixed ? (cn ? LABEL[cn] : (long ? sentence(long) : d.code)) : (long ? sentence(long) : d.code);
     let short = d.fixed && cn ? SHORT[cn] : d.code;
+    if (!d.fixed && d.grp==="Opt" && BAT_OPT[d.code] && !names[d.code]) short = ({BI:"BMed",MA:"MApl"})[d.code] || d.code;
     if (!d.fixed && !(d.grp==="Opt" && BAT_OPT[d.code] && !names[d.code]) && used.some(o=>!o.fixed && o!==d && o.block===d.block && o.code===d.code) && d.grp!==used.find(o=>!o.fixed && o.block===d.block && o.code===d.code).grp){
       label += ` (${({Opt:"optativa",Mod:"modalitat",Oblig:"obligatòria"})[d.grp]||d.grp.toLowerCase()})`; short += "·"+d.grp.slice(0,3); }
     if (both && d.block===minor){ label += d.block===1 ? " (1r)" : " (2n)"; short += d.block===1 ? "·1r" : "·2n"; }
