@@ -571,7 +571,8 @@ function parseBatTable(pages){
     anchors.forEach(a=>{
       const s = studs.get(a.n) || {n:a.n, raw:"", cells:{}, dub:new Set(), curs:""};
       const name=[];
-      rows.get(a).flatMap(tokens).sort((x,y)=>x.x0-y.x0).forEach(t=>{
+      const seen=[];
+      rows.get(a).flatMap(tokens).sort((x,y)=>x.x0-y.x0).filter(t=>{ if (seen.some(o=>o.s===t.s && Math.abs(o.x0-t.x0)<2)) return false; seen.push(t); return true; }).forEach(t=>{
         if (/^\d{6,}$/.test(t.s)) return;                      // IDALU: no es guarda mai
         if (t.cx < nameEnd){ if (t.x0 > minX+4 || !/^\d+$/.test(t.s)) name.push(t.s); return; }
         let c=null, bd=1e9; all.forEach(h=>{ const d=Math.abs(h.cx-t.cx); if(d<bd){bd=d;c=h;} });
@@ -580,7 +581,9 @@ function parseBatTable(pages){
         const cell = s.cells[c.id] = s.cells[c.id] || {code:"", v:null};
         const cv = t.s.match(/^([A-Z][A-Za-z]{0,4})(10|\d)$/);
         if (cv && !cell.code && cell.v==null){ cell.code = cv[1]; cell.v = cv[2]; return; }
-        if (NUM_RE.test(t.s)){ if (cell.v!=null) s.dub.add(c.id); cell.v = t.s.toUpperCase(); }
+        // El mateix text repetit (text duplicat al PDF o la taula repetida en una altra pàgina) no fa dubtosa la nota
+        if (NUM_RE.test(t.s)){ const v=t.s.toUpperCase(); if (cell.v!=null && cell.v!==v) s.dub.add(c.id); cell.v = v; }
+        else if (cell.code && cell.code===t.s) {}
         else if (/^[A-ZÀ-Ú][A-Za-zÀ-ú.·]{0,7}$/.test(t.s) && !cell.code) cell.code = t.s;
         else s.dub.add(c.id);
       });
