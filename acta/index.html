@@ -296,13 +296,13 @@ td.extra{background:var(--warn-soft)}
         <section class="card">
           <h2>Resultats per matèria</h2>
           <div class="bars" id="bars"></div>
-          <div class="legend"><span><i class="sw g-AE"></i>AE</span><span><i class="sw g-AN"></i>AN</span><span><i class="sw g-AS"></i>AS</span><span><i class="sw g-NA"></i>NA</span><span>% = assoliment (AS o més)</span></div>
+          <div class="legend" id="legend"></div>
         </section>
         <section class="card">
-          <h2>Quants NA té cada alumne</h2>
+          <h2 id="hist-t">Quants NA té cada alumne</h2>
           <div class="hist" id="hist"></div>
           <div class="histx" id="histx"></div>
-          <p class="small muted" style="margin:8px 0 0">Eix horitzontal: nombre de NA. Eix vertical: alumnes.</p>
+          <p class="small muted" style="margin:8px 0 0" id="hist-p">Eix horitzontal: nombre de NA. Eix vertical: alumnes.</p>
         </section>
       </div>
       <div class="grid2">
@@ -329,13 +329,13 @@ td.extra{background:var(--warn-soft)}
         <span class="muted">Mostra</span>
         <div class="seg" id="filt">
           <button aria-pressed="true" data-f="all">Tots</button>
-          <button aria-pressed="false" data-f="na">Amb algun NA</button>
-          <button aria-pressed="false" data-f="na3">3 NA o més</button>
-          <button aria-pressed="false" data-f="ok">Tot assolit</button>
+          <button aria-pressed="false" data-f="na" id="f-na">Amb algun NA</button>
+          <button aria-pressed="false" data-f="na3" id="f-na3">3 NA o més</button>
+          <button aria-pressed="false" data-f="ok" id="f-ok">Tot assolit</button>
           <button aria-pressed="false" data-f="psi">Amb PSI</button>
         </div>
         <label for="sort" class="muted">Ordena</label>
-        <select id="sort"><option value="n">Llista</option><option value="na">Més NA primer</option></select>
+        <select id="sort"><option value="n">Llista</option><option value="na" id="o-na">Més NA primer</option></select>
       </div>
       <div class="card extra-card" id="extra-card"></div>
       <div class="split">
@@ -377,7 +377,7 @@ const words = s => norm(s).split(" ").filter(Boolean);
 // Majúscula només a la primera lletra ("CREACIÓ D'APPS I DISSENY 3D" → "Creació d'apps i disseny 3D").
 function sentence(s){
   const t = String(s||"").trim().toLowerCase().replace(/\b(\d+d)\b/g, m=>m.toUpperCase());
-  const r = t.charAt(0).toUpperCase() + t.slice(1);
+  const r = (t.charAt(0).toUpperCase() + t.slice(1)).replace(/ (i{1,3}|iv)$/, m=>m.toUpperCase());
   return ({"Frances":"Francès"})[r] || r;
 }
 
@@ -388,10 +388,14 @@ function canon(s){
   const t = " " + norm(s) + " ";
   if (/ ed(ucacio)? ?fis| edfis| ef /.test(t)) return "ef";
   if (/quim| fiq /.test(t)) return "fiq";
+  if (/hist[oò]?ria de la filosof| h fil /.test(t)) return "hfil";
+  if (/filosof| fil /.test(t)) return "fil";
+  if (/ his /.test(t)) return "his";
+  if (/treball de recerca| tdr | treb rec /.test(t)) return "tdr";
   if (/catal| ll cat /.test(t)) return "cat";
   if (/castell| ll cas /.test(t)) return "cas";
   if (/angl|estrang| ll est | ll ang /.test(t)) return "ang";
-  if (/matem| mat | mates /.test(t)) return "mat";
+  if (/matem| mat | mates | ma | mcs /.test(t)) return "mat";
   if (/social| c soc | soc |geograf|histor/.test(t)) return "soc";
   if (/biolog|ciencies| big | bio /.test(t)) return "bio";
   if (/visual|plastic| vip /.test(t)) return "vip";
@@ -401,8 +405,8 @@ function canon(s){
   if (/tutor/.test(t)) return "tut";
   return null;
 }
-const LABEL = {cat:"Català",cas:"Castellà",ang:"Anglès",mat:"Matemàtiques",fiq:"Física i química",soc:"Socials",bio:"Biologia",ef:"Ed. física",vip:"Visual i plàstica",tec:"Tecnologia",mus:"Música",rel:"Religió / valors",tut:"Tutoria"};
-const SHORT = {cat:"Cat",cas:"Cas",ang:"Ang",mat:"Mat",fiq:"FiQ",soc:"Soc",bio:"BiG",ef:"EF",vip:"ViP",tec:"Tec",mus:"Mús",rel:"Rel",tut:"Tut"};
+const LABEL = {cat:"Català",cas:"Castellà",ang:"Anglès",mat:"Matemàtiques",fiq:"Física i química",soc:"Socials",bio:"Biologia",ef:"Ed. física",vip:"Visual i plàstica",tec:"Tecnologia",mus:"Música",rel:"Religió / valors",tut:"Tutoria",fil:"Filosofia",hfil:"Història de la filosofia",his:"Història",tdr:"Treball de recerca"};
+const SHORT = {cat:"Cat",cas:"Cas",ang:"Ang",mat:"Mat",fiq:"FiQ",soc:"Soc",bio:"BiG",ef:"EF",vip:"ViP",tec:"Tec",mus:"Mús",rel:"Rel",tut:"Tut",fil:"Fil",hfil:"HFil",his:"His",tdr:"TdR"};
 
 // ---------- Etiquetes dels comentaris ----------
 const TAGS = [
@@ -479,6 +483,125 @@ function parseOpt(s, codes){
   return [s, null];
 }
 
+// =====================================================================
+// ACTA DE BATXILLERAT: capçalera en dos nivells («Matèries de 1r curs» i «de 2n curs»),
+// notes numèriques i columnes Oblig/Mod/Opt amb el codi de la matèria de cada alumne i la nota.
+// No hi ha cap llista de matèries fixa: les columnes surten dels codis que hi ha a l'acta.
+// =====================================================================
+const NUM_RE = /^(10|\d)([.,]\d{1,2})?$|^NP$/i;
+const BANNER_RE = /Mat[èe]ries de (1r|2n|primer|segon)\s*curs/i;
+const band = v => { if (/^NP$/i.test(v)) return "NA"; const x=parseFloat(String(v).replace(",",".")); return x>=9?"AE":x>=7?"AN":x>=5?"AS":"NA"; };
+const numVal = v => /^NP$/i.test(v) ? null : parseFloat(String(v).replace(",","."));
+
+const slotGroup = h => /^Oblig/i.test(h) ? "Oblig" : /^Mod/i.test(h) ? "Mod" : /^Opt/i.test(h) ? "Opt" : h.replace(/\d+$/,"");
+// Només per posar nom als codis quan l'acta no porta la llegenda (les columnes surten igualment de l'acta)
+const BAT_CODES = {MA:"Matemàtiques",MCS:"Matemàtiques aplicades a les ciències socials",BI:"Biologia",GE:"Geologia i ciències ambientals",QU:"Química",FI:"Física",
+  TE:"Tecnologia i enginyeria",TI:"Tecnologia i enginyeria",DT:"Dibuix tècnic",EC:"Economia",EE:"Economia de l'empresa",LL:"Llatí",GR:"Grec",HA:"Història de l'art",
+  HMC:"Història del món contemporani",GEO:"Geografia",LU:"Literatura universal",FR:"Francès",AL:"Alemany",IT:"Italià",PSI:"Psicologia",PSO:"Psicologia",CAD:"Cultura audiovisual",
+  ANA:"Anatomia aplicada",MU:"Música",DA:"Dibuix artístic",EM:"Empresa i disseny de models de negoci",CTM:"Ciències de la terra i del medi ambient",FIL:"Filosofia"};
+
+function parseBatTable(pages){
+  const heads = new Map(), studs = new Map();
+  pages.forEach(p=>{
+    const banners = p.items.filter(it=>BANNER_RE.test(it.str)).map(it=>({b:/1r|primer/i.test(it.str)?1:2, x0:it.x, x1:it.x+it.w, y:it.y, it}));
+    if (!banners.length) return;
+    const by = Math.min(...banners.map(b=>b.y));
+    const foot = p.items.filter(it=>/Signatura del|Vistiplau|Segell del centre/i.test(it.str)).reduce((a,it)=>Math.max(a,it.y), -1e9);
+    // Files: el número d'ordre, a la columna de números de més a l'esquerra
+    const cand = p.items.filter(it=>/^\s*\d{1,3}\s*$/.test(it.str) && it.y<by-6 && it.y>foot+2);
+    if (!cand.length) return;
+    const minX = Math.min(...cand.map(it=>it.x));
+    const anchors = cand.filter(it=>it.x<minX+8).map(it=>({n:+it.str.trim(), y:it.y, it})).sort((a,b)=>b.y-a.y);
+    // La capçalera: entre la franja «Matèries de…» i la primera fila. Les etiquetes en dues línies
+    // («Ll.ca / s», «N. / Mat», «Treb. / Rec.») s'ajunten si se solapen en horitzontal.
+    const top = anchors[0].y;
+    const hc = [];
+    // Les etiquetes enganxades en un sol fragment («Ll.catLl.casEd.físFil», «Ll.est H.Fil His») es parteixen
+    // per espais i per minúscula/xifra seguida de majúscula; un tros que comença en minúscula va amb l'anterior.
+    const pieces = [];
+    p.items.filter(it=>it.y<by-2 && it.y>top+4 && !banners.some(b=>b.it===it)).forEach(it=>{
+      const cw = it.str.length ? it.w/it.str.length : 0, re=/\S+/g; let m, cur=null;
+      while((m=re.exec(it.str))){
+        const parts = m[0].split(/(?<=[a-zà-ÿ\d])(?=[A-ZÀ-Ú])/); let off = m.index;
+        parts.forEach((pt,i)=>{
+          const x0 = it.x+off*cw, x1 = x0+pt.length*cw; off += pt.length;
+          const glue = i>0 && pt.length===1, word = i===0 && /^[a-zà-ÿ]/.test(pt);   // «TdR»; «Cognoms i nom»
+          if (cur && (glue || word)){ cur.str += (glue ? "" : " ")+pt; cur.w = x1-cur.x; }
+          else { cur = {str:pt, x:x0, w:x1-x0, y:it.y}; pieces.push(cur); }
+        });
+      }
+    });
+    pieces.sort((a,b)=>a.x-b.x).forEach(it=>{
+      const x0=it.x, x1=it.x+it.w;
+      const c = hc.find(c=>x0<c.x1-0.5 && x1>c.x0+0.5 && c.parts.every(q=>Math.abs(q.y-it.y)>3));
+      if (c){ c.parts.push(it); c.x0=Math.min(c.x0,x0); c.x1=Math.max(c.x1,x1); } else hc.push({x0, x1, parts:[it]});
+    });
+    hc.forEach(c=>{
+      c.parts.sort((a,b)=>b.y-a.y);
+      c.s = c.parts.reduce((a,q)=>{ const t=q.str.trim(); return !a ? t : (/[a-zà-ÿ.]$/i.test(a) && /^[a-zà-ÿ]/.test(t) && !/\.$/.test(a) ? a+t : a+" "+t); }, "");
+      c.cx = (c.x0+c.x1)/2;
+    });
+    const nameH = hc.find(c=>/^(Cognoms|Alumne|Nom\b)/i.test(c.s));
+    const cursH = hc.find(c=>/^Curs$/i.test(c.s)), nmatH = hc.find(c=>/^N\.?\s*Mat/i.test(c.s));
+    const lefts = [nameH, cursH, nmatH].filter(Boolean);
+    const leftLim = lefts.length ? Math.max(...lefts.map(c=>c.x1)) : minX+60;
+    const subj = hc.filter(c=>c.x0>leftLim+1 && !/^(N\.?º?|Núm\.?|Identificador)$/i.test(c.s)).sort((a,b)=>a.cx-b.cx);
+    if (!subj.length) return;
+    const bs = banners.slice().sort((a,b)=>a.x0-b.x0);
+    const mid = bs.length>1 ? (bs[0].x1+bs[1].x0)/2 : null;
+    subj.forEach((c,i)=>{
+      c.block = /^Treb/i.test(c.s) ? 2 : mid==null ? bs[0].b : (c.cx>mid ? 2 : 1);
+      c.id = c.block+"|"+c.s.replace(/\s+/g," ");
+      if (!heads.has(c.id)) heads.set(c.id, {id:c.id, name:c.s, block:c.block, order:heads.size});
+    });
+    const all = subj.concat(cursH?[cursH]:[], nmatH?[nmatH]:[]);
+    const nameEnd = cursH ? cursH.x0-2 : nmatH ? nmatH.x0-2 : subj[0].x0 - 0.35*((subj[1]||subj[0]).cx-subj[0].cx || 20);
+    const gaps = anchors.slice(1).map((a,i)=>anchors[i].y-a.y).sort((a,b)=>a-b);
+    const step = gaps.length ? gaps[Math.floor(gaps.length/2)] : 14;
+    const rows = new Map(anchors.map(a=>[a,[]]));
+    p.items.forEach(it=>{
+      if (it.y>=top+4 || it.y<=foot+2 || anchors.some(a=>a.it===it)) return;
+      let best=null, bd=1e9; anchors.forEach(a=>{ const d=Math.abs(a.y-it.y); if(d<bd){bd=d;best=a;} });
+      if (best && bd<=Math.max(4, step*0.45)) rows.get(best).push(it);
+    });
+    anchors.forEach(a=>{
+      const s = studs.get(a.n) || {n:a.n, raw:"", cells:{}, dub:new Set(), curs:""};
+      const name=[];
+      rows.get(a).flatMap(tokens).sort((x,y)=>x.x0-y.x0).forEach(t=>{
+        if (/^\d{6,}$/.test(t.s)) return;                      // IDALU: no es guarda mai
+        if (t.cx < nameEnd){ if (t.x0 > minX+4 || !/^\d+$/.test(t.s)) name.push(t.s); return; }
+        let c=null, bd=1e9; all.forEach(h=>{ const d=Math.abs(h.cx-t.cx); if(d<bd){bd=d;c=h;} });
+        if (c===cursH){ s.curs = t.s; return; }
+        if (c===nmatH) return;
+        const cell = s.cells[c.id] = s.cells[c.id] || {code:"", v:null};
+        const cv = t.s.match(/^([A-Z][A-Za-z]{0,4})(10|\d)$/);
+        if (cv && !cell.code && cell.v==null){ cell.code = cv[1]; cell.v = cv[2]; return; }
+        if (NUM_RE.test(t.s)){ if (cell.v!=null) s.dub.add(c.id); cell.v = t.s.toUpperCase(); }
+        else if (/^[A-ZÀ-Ú][A-Za-zÀ-ú.·]{0,7}$/.test(t.s) && !cell.code) cell.code = t.s;
+        else s.dub.add(c.id);
+      });
+      if (name.length) s.raw = name.join(" ").replace(/\s+/g," ").trim();
+      studs.set(a.n, s);
+    });
+  });
+  return {heads:[...heads.values()].sort((a,b)=>a.block-b.block||a.order-b.order), studs};
+}
+
+// Noms llargs dels codis: llegenda «NOM [CODI]» o línies «CODI  Nom» (annex de codificacions).
+function codeNames(allLines, codes){
+  const out = {};
+  const legRe = /([A-ZÀ-ÚÇÏÜ'’][A-ZÀ-ÚÇÏÜa-zà-ÿ'’ ,\d.\-]*?)\s*\[([A-Za-z0-9.]{1,8})\]/g;
+  allLines.forEach(L=>L.forEach(l=>{
+    let r; legRe.lastIndex=0; while((r=legRe.exec(l.text))){ const nm=r[1].replace(/^.*:\s*/,"").replace(/^,\s*/,"").trim(); if (nm && codes.includes(r[2]) && !out[r[2]]) out[r[2]]=nm; }
+    for (const c of codes){
+      if (out[c]) continue;
+      const re = new RegExp("^"+c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\s*[:=\\-–]?\\s+([A-Za-zÀ-ÿ][^\\d:]{3,})$");
+      const m = l.text.match(re); if (m) out[c] = m[1].trim();
+    }
+  }));
+  return out;
+}
+
 function parseActa(pdf){
   const pages = pdf.pages, warn = [];
   const allLines = pages.map(p=>toLines(p.items));
@@ -498,6 +621,16 @@ function parseActa(pdf){
   meta.data = m ? `${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}-${m[3]}` : "";
   meta.dataIso = m ? `${m[3]}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}` : "";
   m = firstText.match(/Centre:?\s*([^\n]+?)(?:\s{2,}|\s+Municipi|$)/m); meta.centre = m ? m[1].trim() : "";
+  const bat = pages.some(p=>p.items.some(it=>BANNER_RE.test(it.str)));
+  if (bat){
+    if (!meta.nivell) meta.nivell = "Batxillerat";
+    // Capçalera en caselles: l'etiqueta a dalt («Avaluació», «Data de la sessió…») i el valor a sota
+    const below = re => { const it = pages[0].items.find(it=>re.test(it.str.trim())); if (!it) return ""; const cx=it.x+it.w/2;
+      const v = pages[0].items.filter(o=>o.y<it.y-2 && o.y>it.y-22 && Math.abs(o.x+o.w/2-cx)<40).sort((a,b)=>b.y-a.y)[0]; return v ? v.str.trim() : ""; };
+    if (meta.tipus==="Avaluació"){ const v = below(/^Avaluaci[óo]$/i); if (/^\d/.test(v)) meta.tipus = v.replace(/^(\d)\s*[ae]?$/,"$1a")+" avaluació"; else if (/final|ordin/i.test(v)) meta.tipus="Avaluació final"; else if (/pre/i.test(v)) meta.tipus="Preavaluació"; }
+    if (!meta.data){ const v = below(/^Data de la sessi[óo]/i).match(/(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/); if (v){ meta.data=`${v[1].padStart(2,"0")}-${v[2].padStart(2,"0")}-${v[3]}`; meta.dataIso=`${v[3]}-${v[2].padStart(2,"0")}-${v[1].padStart(2,"0")}`; } }
+    meta.centre = below(/^Centre$/i) || below(/^Nom$/i) || "";
+  }
 
   // Llegenda de les optatives: "ALEMANY [ALE], HORT [HORT]..."
   const optNames = {};
@@ -507,7 +640,7 @@ function parseActa(pdf){
 
   // --- Taula de qualificacions ---
   const studs = new Map(); let colDefs = null;
-  pages.forEach((p, pi)=>{
+  if (!bat) pages.forEach((p, pi)=>{
     const hName = p.items.find(it=>/^\s*Cognoms i nom/i.test(it.str));
     if (!hName) return;
     const hy = hName.y;
@@ -563,6 +696,10 @@ function parseActa(pdf){
       if (!studs.has(s.n)) studs.set(s.n, s);
     });
   });
+  let cols, students, optCol=null;
+  if (bat){
+    ({cols, students} = buildBat(parseBatTable(pages), allLines, warn));
+  } else {
   if (!colDefs || !studs.size) throw new Error("No he trobat la taula de qualificacions. Comprova que és l'acta d'avaluació d'iEduca (en PDF, no escanejada).");
 
   // --- Annex de codificacions: noms llargs de les matèries ---
@@ -579,7 +716,7 @@ function parseActa(pdf){
     }
   }));
 
-  const cols = colDefs.map((c,i)=>{
+  cols = colDefs.map((c,i)=>{
     if (/^Opt/i.test(c)){
       const nOpt = colDefs.filter(x=>/^Opt/i.test(x)).length;
       return {key:"opt"+i, code:c, opt:true, canon:null, label: nOpt>1 ? "Optativa "+(c.match(/\d+/)||[""])[0] : "Optativa", short: nOpt>1 ? "Op"+((c.match(/\d+/)||[""])[0]) : "Opt", long:c};
@@ -588,12 +725,13 @@ function parseActa(pdf){
     return {key:"c"+i, code:c, opt:false, canon:cn, label: cn ? LABEL[cn] : sentence(longNames[c]||c), short: cn ? SHORT[cn] : c, long: longNames[c] ? sentence(longNames[c]) : (cn?LABEL[cn]:c)};
   });
   const byCode = Object.fromEntries(cols.map(c=>[c.code,c]));
-  const students = [...studs.values()].sort((a,b)=>a.n-b.n).map(s=>{
+  students = [...studs.values()].sort((a,b)=>a.n-b.n).map(s=>{
     const g = {}, dub = new Set(), opt = {};
     cols.forEach(c=>{ if (c.opt){ const o=s.opt[c.code]||["",null]; opt[c.key]=o[0]; g[c.key]=o[1]; } else g[c.key]=s.g[c.code]||null; if (s.dub.has(c.code)) dub.add(c.key); });
     return {n:s.n, raw:s.raw, g, opt, dub, comments:[], tags:{}, exams:[], given:"", surnames:"", headerName:""};
   });
   if (Object.keys(longNames).length < subjCodes.length) warn.push("No he trobat el nom llarg d'alguna matèria a l'annex de l'acta; faig servir el codi.");
+  }
 
   // --- Comentaris ---
   const nameIdx = students.map(s=>({s, w:words(s.raw.replace(","," "))}));
@@ -637,9 +775,18 @@ function parseActa(pdf){
   if (orphan.length) warn.push(`${orphan.length} bloc${orphan.length>1?"s":""} de comentaris no s'ha${orphan.length>1?"n":""} pogut aparellar amb cap alumne de la taula.`);
 
   // Mapa matèria del comentari → columna
-  const optCol = cols.find(c=>c.opt);
+  optCol = cols.find(c=>c.opt);
   const optNorm = Object.values(optNames).map(norm);
-  function colForComment(name){
+  function colForComment(name, s){
+    if (bat){
+      // Només entre les matèries que té l'alumne: el nom llarg, la família (canon) o el codi com a inici del nom
+      const own = cols.filter(c=>s && s.g[c.key]!=null), C2 = own.length ? own.concat(cols.filter(c=>!own.includes(c))) : cols;
+      const n = norm(name), cn = canon(name);
+      let c = C2.find(c=>norm(c.long)===n) || C2.find(c=>{ const l=norm(c.long); return l.length>3 && (n.startsWith(l) || l.startsWith(n)); })
+        || C2.find(c=>cn && c.canon===cn)
+        || C2.slice().sort((a,b)=>norm(b.code).length-norm(a.code).length).find(c=>{ const k=norm(c.code).replace(/ /g,""); return k.length>=2 && n.replace(/ /g,"").startsWith(k); });
+      return c ? c.key : (cn ? "?"+cn : null);
+    }
     const cn = canon(name);
     if (cn){ const c = cols.find(c=>c.canon===cn); if (c) return c.key; return "?"+cn; }
     const n = norm(name);
@@ -662,7 +809,7 @@ function parseActa(pdf){
     s.given=given; s.surnames=sur;
     s.full = (given+" "+sur).trim();
     s.short = given + (sur ? " "+sur.charAt(0).toUpperCase()+"." : "");
-    s.comments.forEach(c=>{ c[2] = colForComment(c[0]); });
+    s.comments.forEach(c=>{ c[2] = colForComment(c[0], s); });
     s.comments.forEach(([subj,txt])=>{
       TAGS.forEach(([k,,re])=>{
         const t = k==="aten" ? txt.replace(/amb atenció i interès/gi,"") : txt;
@@ -678,7 +825,55 @@ function parseActa(pdf){
 
   const withComments = new Set(); students.forEach(s=>s.comments.forEach(c=>{ if (c[2] && !String(c[2]).startsWith("?")) withComments.add(c[2]); }));
   const hasMat = cols.some(c=>c.canon==="mat");
-  return {meta, cols, optNames, students, withComments, warn, commentLines, hasMat, info:pdf.info, nPages:pages.length};
+  return {meta, cols, optNames, students, withComments, warn, commentLines, hasMat, bat, info:pdf.info, nPages:pages.length};
+}
+
+// Columnes i alumnes de l'acta de batxillerat. Les columnes Oblig/Mod/Opt es converteixen en una
+// columna per matèria (codi), perquè cada alumne hi té una matèria diferent.
+function buildBat(T, allLines, warn){
+  if (!T.studs.size || !T.heads.length) throw new Error("No he trobat la taula de qualificacions. Comprova que és l'acta d'avaluació d'iEduca (en PDF, no escanejada).");
+  const L = [...T.studs.values()].sort((a,b)=>a.n-b.n);
+  const defs = [];   // {key, block, code, fixed, src:[headId]}
+  T.heads.forEach(h=>{
+    const pair = L.some(s=>s.cells[h.id] && s.cells[h.id].code);
+    if (!pair){ defs.push({key:"b"+h.block+"_"+defs.length, block:h.block, code:h.name, fixed:true, head:h.id}); return; }
+    const grp = slotGroup(h.name);
+    L.forEach(s=>{ const c=s.cells[h.id]; if (c && c.code && !defs.some(d=>!d.fixed && d.block===h.block && d.grp===grp && d.code===c.code)) defs.push({key:"b"+h.block+"_"+defs.length, block:h.block, grp, code:c.code, fixed:false}); });
+  });
+  const students = L.map(s=>{
+    const g={}, num={}, dub=new Set();
+    defs.forEach(d=>{
+      let cell=null, hid=null;
+      if (d.fixed){ cell=s.cells[d.head]; hid=d.head; }
+      else T.heads.forEach(h=>{ const c=s.cells[h.id]; if (h.block===d.block && slotGroup(h.name)===d.grp && c && c.code===d.code){ cell=c; hid=h.id; } });
+      if (cell && cell.v!=null){ num[d.key]=cell.v; g[d.key]=band(cell.v); } else g[d.key]=null;
+      if (hid && s.dub.has(hid)) dub.add(d.key);
+    });
+    const ns = Object.values(num).map(numVal).filter(x=>x!=null && !isNaN(x));
+    return {n:s.n, raw:s.raw, g, num, opt:{}, dub, curs:s.curs, mitj: ns.length ? ns.reduce((a,b)=>a+b,0)/ns.length : null,
+      comments:[], tags:{}, exams:[], given:"", surnames:"", headerName:""};
+  });
+  const used = defs.filter(d=>students.some(s=>s.g[d.key] || s.dub.has(d.key)));
+  const per = {1:0, 2:0}; used.forEach(d=>students.forEach(s=>{ if (s.g[d.key]) per[d.block]++; }));
+  const both = per[1] && per[2], minor = per[1] <= per[2] ? 1 : 2;
+  const names = codeNames(allLines, [...new Set(used.map(d=>d.code))]);
+  const guessed = [];
+  const cols = used.map(d=>{
+    let long = names[d.code] ? names[d.code].replace(/\s+/g," ") : "";
+    if (!long && !d.fixed && BAT_CODES[d.code]){ long = BAT_CODES[d.code]; guessed.push(`${d.code} = ${long}`); }
+    const cn = canon(long) || canon(d.code);
+    let label = d.fixed ? (cn ? LABEL[cn] : (long ? sentence(long) : d.code)) : (long ? sentence(long) : d.code);
+    let short = d.fixed && cn ? SHORT[cn] : d.code;
+    if (!d.fixed && used.some(o=>!o.fixed && o!==d && o.block===d.block && o.code===d.code) && d.grp!==used.find(o=>!o.fixed && o.block===d.block && o.code===d.code).grp){
+      label += ` (${({Opt:"optativa",Mod:"modalitat",Oblig:"obligatòria"})[d.grp]||d.grp.toLowerCase()})`; short += "·"+d.grp.slice(0,3); }
+    if (both && d.block===minor){ label += d.block===1 ? " (1r)" : " (2n)"; short += d.block===1 ? "·1r" : "·2n"; }
+    return {key:d.key, code:d.code, opt:false, canon:cn, label, short, long: long ? sentence(long) : (cn ? LABEL[cn] : d.code), block:d.block, fixed:d.fixed};
+  });
+  if (guessed.length) warn.push(`L'acta no porta la llegenda dels codis; he posat el nom més habitual: ${[...new Set(guessed)].join(", ")}. Si algun no és correcte, digues-m'ho.`);
+  const missing = cols.filter(c=>!names[c.code] && !c.canon && !BAT_CODES[c.code]).map(c=>c.code);
+  if (missing.length) warn.push(`No he trobat el nom llarg d'aquests codis a l'acta: ${missing.join(", ")}. Surten amb el codi.`);
+  students.forEach(s=>{ Object.keys(s.g).forEach(k=>{ if (!cols.some(c=>c.key===k)){ delete s.g[k]; delete s.num[k]; } }); });
+  return {cols, students};
 }
 
 // =====================================================================
@@ -753,6 +948,17 @@ const nameOf = s => S.full ? s.full : s.short;
 const cols = () => S.acta.cols.concat(S.extra ? [S.extra] : []);
 const grade = (s,c) => c.key==="extra" ? (S.extra.g[s.n]||null) : s.g[c.key];
 const naCount = s => cols().reduce((a,c)=>a+(grade(s,c)==="NA"?1:0),0);
+// Batxillerat: notes numèriques. Internament es fan servir els mateixos trams (AE 9-10, AN 7-8, AS 5-6, NA <5)
+// perquè els gràfics i els recomptes funcionin igual; aquí hi ha els textos que es mostren.
+const ROM = / (i{1,3}|iv)(?=$|[,.)]| \()/g, up = m => m.toUpperCase();
+const BAT = () => !!(S.acta && S.acta.bat);
+const GN = g => BAT() ? ({AE:"9-10",AN:"7-8",AS:"5-6",NA:"<5"})[g] : g;
+const shown = (s,c) => { const g=grade(s,c); if (!g || !BAT()) return g; const v = c.key==="extra" ? (S.extra.num||{})[s.n] : (s.num||{})[c.key]; return v!=null ? String(v).replace(".",",") : g; };
+const tNA = n => BAT() ? plural(n,"suspesa","suspeses") : n+" NA";
+const fmt1 = x => x==null ? "—" : (Math.round(x*10)/10).toLocaleString("ca");
+function mitj(s){ if (!BAT()) return null; const v = cols().map(c=>{ const t=shown(s,c); return t && /^\d/.test(t) ? parseFloat(t.replace(",",".")) : (grade(s,c)? null : undefined); }).filter(x=>x!==undefined);
+  const ns = v.filter(x=>x!=null); return ns.length ? ns.reduce((a,b)=>a+b,0)/ns.length : null; }
+const GOPTS = () => BAT() ? ["1","2","3","4","5","6","7","8","9","10"] : G;
 const isNA = (s,c) => grade(s,c)==="NA";
 const colLabel = k => (cols().find(c=>c.key===k)||{label:k}).label;
 const lst = a => a.length<=1 ? a.join("") : a.slice(0,-1).join(", ")+" i "+a[a.length-1];
@@ -766,12 +972,20 @@ const dirty = () => Object.values(S.notes).some(v=>v.trim()) || Object.values(S.
 function stats(){
   const A = S.acta, L = A.students, C = cols(), N = L.length;
   const tot={AE:0,AN:0,AS:0,NA:0}; let n=0, buides=[];
-  L.forEach(s=>C.forEach(c=>{ const v=grade(s,c); if(v){tot[v]++;n++;} else if (c.key!=="extra") buides.push([s,c]); }));
+  L.forEach(s=>C.forEach(c=>{ const v=grade(s,c); if(v){tot[v]++;n++;} else if (c.key!=="extra" && (!A.bat || c.fixed && c.block===(+s.curs||1))) buides.push([s,c]); }));
   const nas = L.map(naCount);
   const per = C.map(c=>{ const k={AE:0,AN:0,AS:0,NA:0}; let m=0; L.forEach(s=>{const v=grade(s,c); if(v){k[v]++;m++;}}); return {c, k, m, p: m?Math.round(100*(m-k.NA)/m):null}; });
   const hist=[]; const mx=Math.max(0,...nas); for(let i=0;i<=mx;i++) hist.push(nas.filter(x=>x===i).length);
   const tc={}; L.forEach(s=>Object.keys(s.tags).forEach(t=>tc[t]=(tc[t]||0)+1));
-  const kpis = [
+  const ms = L.map(mitj).filter(x=>x!=null);
+  const kpis = A.bat ? [
+    [n ? Math.round(100*(n-tot.NA)/n)+"%" : "—", `de les ${n} notes són aprovades`],
+    [`${nas.filter(x=>x===0).length} / ${N}`, "alumnes ho aproven tot"],
+    [nas.filter(x=>x>=1&&x<=2).length, "alumnes amb 1 o 2 suspeses"],
+    [nas.filter(x=>x>=3).length, "alumnes amb 3 suspeses o més"],
+    [S.psiRows ? S.psi.size : "—", S.psiRows ? "alumnes amb PSI" : "alumnes amb PSI (carrega el CSV)"],
+    [ms.length ? fmt1(ms.reduce((a,b)=>a+b,0)/ms.length) : "—", "nota mitjana del grup"],
+  ] : [
     [n ? Math.round(100*(n-tot.NA)/n)+"%" : "—", `de les ${n} qualificacions són assolides`],
     [`${nas.filter(x=>x===0).length} / ${N}`, "alumnes ho tenen tot assolit"],
     [nas.filter(x=>x>=1&&x<=2).length, "alumnes amb 1 o 2 NA"],
@@ -787,19 +1001,19 @@ function points(st){
   const A=S.acta, L=A.students, C=cols(), P=[];
   const nm = s => nameOf(s);
   const heavy = L.filter(s=>naCount(s)>=3).sort((a,b)=>naCount(b)-naCount(a)||a.n-b.n);
-  if (heavy.length) P.push({tag:"Prioritat", cls:"warn", segs:[[`${plural(heavy.length,"alumne té","alumnes tenen")} 3 NA o més`,1],[`: ${heavy.map(s=>`${nm(s)} (${naCount(s)})`).join(", ")}. Proposta: acordar una mesura per a cadascun (entrevista amb la família, compromís, derivació) en lloc de comentar matèria per matèria.`]]});
+  if (heavy.length) P.push({tag:"Prioritat", cls:"warn", segs:[[`${plural(heavy.length,"alumne té","alumnes tenen")} 3 ${BAT()?"suspeses":"NA"} o més`,1],[`: ${heavy.map(s=>`${nm(s)} (${naCount(s)})`).join(", ")}. Proposta: acordar una mesura per a cadascun (entrevista amb la família, compromís, derivació) en lloc de comentar matèria per matèria.`]]});
   // Matèries amb més NA i llengües
   const naBy = st.per.filter(r=>r.k.NA>0).sort((a,b)=>b.k.NA-a.k.NA);
   if (naBy.length){
-    const top = naBy[0].k.NA, tops = naBy.filter(r=>r.k.NA===top).map(r=>r.c.label.toLowerCase());
+    const top = naBy[0].k.NA, tops = naBy.filter(r=>r.k.NA===top).map(r=>r.c.label.toLowerCase().replace(ROM,up));
     const langs = ["cat","cas","ang"].map(k=>C.find(c=>c.canon===k)).filter(Boolean);
-    const segs = [[`${lst(tops).replace(/^./,x=>x.toUpperCase())} ${tops.length>1?"són les matèries":"és la matèria"} amb més NA (${top}${tops.length>1?" cadascuna":""}). `]];
-    const rest = naBy.filter(r=>r.k.NA<top).slice(0,3).map(r=>`${r.c.label.toLowerCase()} ${r.k.NA}`);
+    const segs = [[`${lst(tops).replace(/^./,x=>x.toUpperCase())} ${tops.length>1?"són les matèries":"és la matèria"} amb més ${BAT()?"suspeses":"NA"} (${top}${tops.length>1?" cadascuna":""}). `]];
+    const rest = naBy.filter(r=>r.k.NA<top).slice(0,3).map(r=>`${r.c.label.toLowerCase().replace(ROM,up)} ${r.k.NA}`);
     if (rest.length) segs.push([`Després: ${rest.join(", ")}. `]);
     if (langs.length===3){
       const l3 = L.filter(s=>langs.every(c=>isNA(s,c)));
-      if (l3.length) segs.push([`No tenen assolida cap llengua`,1],[` (català, castellà i anglès): ${l3.map(nm).join(", ")}. Val la pena preguntar si hi ha una dificultat de base comuna.`]);
-      else segs.push([`Cap alumne té les tres llengües sense assolir.`]);
+      if (l3.length) segs.push([BAT()?`Suspenen les tres llengües`:`No tenen assolida cap llengua`,1],[` (català, castellà i anglès): ${l3.map(nm).join(", ")}. Val la pena preguntar si hi ha una dificultat de base comuna.`]);
+      else segs.push([BAT()?`Cap alumne suspèn les tres llengües.`:`Cap alumne té les tres llengües sense assolir.`]);
     }
     P.push({tag:"Matèries", cls:"", segs});
   }
@@ -810,14 +1024,14 @@ function points(st){
   if (sb.length){
     const segs=[]; sb.forEach(([k,v],i)=>{ segs.push([colLabel(k),1],[`: ${v.join(", ")}${i<sb.length-1?" · ":". "}`]); });
     segs.push(["Són els casos més fàcils de reconduir: demanar a cada professor què ha de fer l'alumne per recuperar-ho."]);
-    P.push({tag:`Un sol NA (${single.length})`, cls:"", segs});
+    P.push({tag:BAT()?`Una sola suspesa (${single.length})`:`Un sol NA (${single.length})`, cls:"", segs});
   }
   // Matèria amb NA d'alumnes que van bé a la resta
   C.forEach(c=>{
     const nac = L.filter(s=>isNA(s,c)), good = nac.filter(s=>naCount(s)===1);
     if (good.length>=3 && good.length>=nac.length/2){
       const ex = good.flatMap(s=>s.exams.filter(e=>colForKey(e[0])===c.key).map(e=>parseFloat(e[1].replace(",",".")))).filter(x=>!isNaN(x));
-      const segs=[[`${good.length} dels ${nac.length} NA`,1],[` són d'alumnes que van bé a la resta (${good.map(nm).join(", ")}). `]];
+      const segs=[[BAT()?`${good.length} de les ${nac.length} suspeses`:`${good.length} dels ${nac.length} NA`,1],[` són d'alumnes que van bé a la resta (${good.map(nm).join(", ")}). `]];
       if (ex.length) segs.push([`Als comentaris surten notes d'examen entre ${String(Math.min(...ex)).replace(".",",")} i ${String(Math.max(...ex)).replace(".",",")}. `]);
       segs.push([`Preguntar si hi haurà recuperació o una altra prova.`]);
       P.push({tag:c.label, cls:"amb", segs});
@@ -835,21 +1049,21 @@ function points(st){
   if (S.psiRows){
     const ps = L.filter(psiOf);
     if (ps.length){
-      const segs=[[`${plural(ps.length,"alumne té","alumnes tenen")} PSI: ${ps.map(s=>`${nm(s)} (${plural(naCount(s),"NA","NA")})`).join(", ")}. `]];
+      const segs=[[`${plural(ps.length,"alumne té","alumnes tenen")} PSI: ${ps.map(s=>`${nm(s)} (${tNA(naCount(s))})`).join(", ")}. `]];
       const subj = {}; ps.forEach(s=>(s.tags.psi||[]).forEach(m=>subj[m]=(subj[m]||0)+1));
       const sl = Object.entries(subj).sort((a,b)=>b[1]-a[1]);
       segs.push([sl.length ? `Matèries que diuen al comentari que avaluen segons el PSI: ${sl.map(([m,v])=>`${sentence(m).toLowerCase()} (${v})`).join(", ")}. ` : "Cap matèria diu al comentari que avalua segons el PSI. "]);
-      const miss=[]; ps.forEach(s=>C.forEach(c=>{ if (isNA(s,c) && !s.comments.some(x=>x[2]===c.key && TAGS[6][2].test(x[1]))) miss.push(`${nm(s)} a ${c.label.toLowerCase()}`); }));
-      if (miss.length) segs.push([`NA d'alumnes amb PSI on la matèria no l'esmenta: `,1],[miss.join(", ")+". Preguntar si s'hi ha aplicat el PSI."]);
+      const miss=[]; ps.forEach(s=>C.forEach(c=>{ if (isNA(s,c) && !s.comments.some(x=>x[2]===c.key && TAGS[6][2].test(x[1]))) miss.push(`${nm(s)} a ${c.label.toLowerCase().replace(ROM,up)}`); }));
+      if (miss.length) segs.push([BAT()?`Suspeses d'alumnes amb PSI on la matèria no l'esmenta: `:`NA d'alumnes amb PSI on la matèria no l'esmenta: `,1],[miss.join(", ")+". Preguntar si s'hi ha aplicat el PSI."]);
       P.push({tag:"PSI", cls:"psi", segs});
     }
   }
   // Punts forts
-  const strong = st.per.filter(r=>r.m).map(r=>({r, v:(r.k.AE+r.k.AN)})).sort((a,b)=>b.v-a.v).slice(0,2);
+  const strong = st.per.filter(r=>r.m && (!BAT() || r.m>=Math.min(5,st.N))).map(r=>({r, v:(r.k.AE+r.k.AN)})).sort((a,b)=>BAT() ? b.v/b.r.m-a.v/a.r.m : b.v-a.v).slice(0,2);
   const top = L.filter(s=>{ const gs=C.map(c=>grade(s,c)).filter(Boolean); return naCount(s)===0 && gs.length && gs.filter(g=>g==="AE"||g==="AN").length >= gs.length-1; });
   if (strong.length){
-    const segs=[[`Les matèries amb més AN i AE són ${lst(strong.map(x=>`${x.r.c.label.toLowerCase()} (${x.v} de ${x.r.m})`))}. `]];
-    if (top.length) segs.push([`Perfil d'AN o AE gairebé a tot`,1],[`: ${top.map(nm).join(", ")}.`]);
+    const segs=[[`Les matèries amb més ${BAT()?"notes de 7 o més":"AN i AE"} són ${lst(strong.map(x=>`${x.r.c.label.toLowerCase().replace(ROM,up)} (${x.v} de ${x.r.m})`))}. `]];
+    if (top.length) segs.push([BAT()?`Un 7 o més gairebé a tot`:`Perfil d'AN o AE gairebé a tot`,1],[`: ${top.map(nm).join(", ")}.`]);
     P.push({tag:"Punts forts", cls:"ok", segs});
   }
   return P;
@@ -859,10 +1073,12 @@ function colForKey(subjName){ const s = S.acta.students.find(s=>s.comments.some(
 // Dades per revisar
 function checks(st){
   const A=S.acta, L=A.students, out=[];
-  A.students.forEach(s=>s.dub.forEach(k=>out.push([[`${nameOf(s)} (núm. ${s.n})`,1],[`: la nota de ${colLabel(k).toLowerCase()} a l'acta no es llegeix bé (el nom la tapa o hi ha text de més). He llegit `],[grade(s,{key:k})||"cel·la buida",1],[`: comprova-la.`]])));
+  A.students.forEach(s=>s.dub.forEach(k=>out.push([[`${nameOf(s)} (núm. ${s.n})`,1],[`: la nota de ${colLabel(k).toLowerCase().replace(ROM,up)} a l'acta no es llegeix bé (el nom la tapa o hi ha text de més). He llegit `],[shown(s,{key:k})||"cel·la buida",1],[`: comprova-la.`]])));
   const bb = {}; st.buides.forEach(([s,c])=>(bb[c.key]=bb[c.key]||[]).push(nameOf(s)));
   Object.entries(bb).forEach(([k,v])=>out.push([[colLabel(k),1],[` en blanc: ${v.join(", ")}.`]]));
-  A.cols.forEach(c=>{ if (!A.withComments.has(c.key)) out.push([[c.label,1],[" no ha posat cap comentari a ningú."]]); });
+  { const nc = A.cols.filter(c=>!A.withComments.has(c.key));
+    if (A.bat){ const many = c => A.students.filter(s=>s.g[c.key]).length>=2; const nc2 = nc.filter(many); if (nc2.length) out.push([[`Matèries sense cap comentari`,1],[`: ${nc2.map(c=>c.label).join(", ")}.`]]); }
+    else nc.forEach(c=>out.push([[c.label,1],[" no ha posat cap comentari a ningú."]])); }
   if (S.psiRows){
     const x = L.filter(s=>!psiOf(s) && s.tags.psi && s.comments.some(c=>/\bPSI\b/i.test(c[1])));
     if (x.length) out.push([[`Comentaris que esmenten el PSI d'alumnes que no són al CSV`,1],[`: ${x.map(s=>`${nameOf(s)} (${lst(s.tags.psi.map(m=>sentence(m).toLowerCase()))})`).join(", ")}.`]]);
@@ -871,11 +1087,11 @@ function checks(st){
   const mism=[];
   L.forEach(s=>s.comments.forEach(([m,t,k])=>{
     if (!k || String(k).startsWith("?")) return;
-    const g = grade(s,{key:k});
-    if (g==="NA" && /falta (molt )?poc|li falta poc|a punt d'assolir|gaireb[ée] (ho )?assol/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase()} (NA, però el comentari diu que li falta poc)`);
-    if ((g==="AN"||g==="AE") && /no assisteix|no ha vingut|absentis|no ve a classe/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase()} (${g}, però el comentari parla de no assistència)`);
-    if ((g==="AN"||g==="AE") && /no ha assolit|no assoleix/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase()} (${g}, però el comentari diu que no ha assolit)`);
-    if (g==="NA" && /felicit|excel·lent|molt bona feina/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase()} (NA, però el comentari és molt positiu)`);
+    const g = grade(s,{key:k}), gt = shown(s,{key:k});
+    if (g==="NA" && /falta (molt )?poc|li falta poc|a punt d'assolir|gaireb[ée] (ho )?assol/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase().replace(ROM,up)} (${gt}, però el comentari diu que li falta poc)`);
+    if ((g==="AN"||g==="AE") && /no assisteix|no ha vingut|absentis|no ve a classe/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase().replace(ROM,up)} (${gt}, però el comentari parla de no assistència)`);
+    if ((g==="AN"||g==="AE") && /no ha assolit|no assoleix/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase().replace(ROM,up)} (${gt}, però el comentari diu que no ha assolit)`);
+    if (g==="NA" && /felicit|excel·lent|molt bona feina/i.test(t)) mism.push(`${nameOf(s)} a ${colLabel(k).toLowerCase().replace(ROM,up)} (${gt}, però el comentari és molt positiu)`);
   }));
   if (mism.length) out.push([[`Nota i comentari que no quadren`,1],[`: ${mism.join("; ")}.`]]);
   if (!out.length) out.push([["No he trobat res estrany a l'acta."]]);
@@ -887,7 +1103,17 @@ const segsHtml = segs => segs.map(([t,b])=>b?`<b>${esc(fixDots(t))}</b>`:esc(fix
 // =====================================================================
 // VISTA WEB
 // =====================================================================
-function cell(v, dub){ return v ? `<span class="cell g-${v}${dub?" dub":""}" ${dub?'title="Lectura dubtosa: comprova-la a l\'acta"':""}>${v}${dub?"?":""}</span>` : `<span class="cell g-x${dub?" dub":""}">—</span>`; }
+function cell(v, dub, t){ return v ? `<span class="cell g-${v}${dub?" dub":""}" ${dub?'title="Lectura dubtosa: comprova-la a l\'acta"':""}>${t||v}${dub?"?":""}</span>` : `<span class="cell g-x${dub?" dub":""}">—</span>`; }
+function applyTerms(){
+  const b = BAT();
+  $("legend").innerHTML = G.map(g=>`<span><i class="sw g-${g}"></i>${GN(g)}</span>`).join("") + `<span>${b?"% = aprovats (5 o més)":"% = assoliment (AS o més)"}</span>`;
+  $("hist-t").textContent = b ? "Quantes suspeses té cada alumne" : "Quants NA té cada alumne";
+  $("hist-p").textContent = b ? "Eix horitzontal: nombre de suspeses. Eix vertical: alumnes." : "Eix horitzontal: nombre de NA. Eix vertical: alumnes.";
+  $("f-na").textContent = b ? "Amb alguna suspesa" : "Amb algun NA";
+  $("f-na3").textContent = b ? "3 suspeses o més" : "3 NA o més";
+  $("f-ok").textContent = b ? "Ho aproven tot" : "Tot assolit";
+  $("o-na").textContent = b ? "Més suspeses primer" : "Més NA primer";
+}
 
 function renderHead(){
   const m = S.acta.meta;
@@ -901,15 +1127,17 @@ function renderGroup(){
   const av=[];
   const nSubj = A.cols.filter(c=>!c.opt).length, nOpt = A.cols.filter(c=>c.opt).length;
   av.push(`<details class="lectura"><summary>He llegit ${plural(A.students.length,"alumne","alumnes")}, ${nSubj} matèries${nOpt?" + optativa":""}, ${st.n} qualificacions i ${A.commentLines} comentaris.</summary><p style="margin:6px 0 0">Matèries: ${A.cols.map(c=>`${esc(c.code)} = ${esc(c.long)}`).join(" · ")}.${Object.keys(A.optNames).length?` Optatives: ${Object.entries(A.optNames).map(([k,v])=>`${esc(k)} = ${esc(v)}`).join(" · ")}.`:""}</p>${A.warn.map(w=>`<p style="margin:6px 0 0">${esc(w)}</p>`).join("")}</details>`);
-  if (!A.hasMat && !S.extra) av.push(`<div class="avis warn">A l'acta <b>no hi ha matemàtiques</b>. Si falta, afegeix-la a la pestanya <b>Alumnes</b> i les estadístiques es recalculen soles.</div>`);
+  if (!A.hasMat && !S.extra && !A.bat) av.push(`<div class="avis warn">A l'acta <b>no hi ha matemàtiques</b>. Si falta, afegeix-la a la pestanya <b>Alumnes</b> i les estadístiques es recalculen soles.</div>`);
   else if (S.extra){ const k=Object.keys(S.extra.g).length; av.push(`<div class="avis">${esc(S.extra.label)}, posada a mà: ${k} de ${A.students.length} notes. ${k<A.students.length?"Les que falten surten al PDF com a desplegable.":"Ja hi és a totes les estadístiques."}</div>`); }
   if (!S.psiRows) av.push(`<div class="avis">Sense CSV de PSI. Si el carregues, veuràs el tipus de PSI a la fitxa de cada alumne i al PDF.</div>`);
   $("avisos").innerHTML = av.join("");
   $("kpis").innerHTML = st.kpis.map(([b,t])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join("");
-  $("bars").innerHTML = st.per.map(r=>{
-    const segs = G.map(g=>r.k[g]?`<i class="g-${g}" style="width:${100*r.k[g]/st.N}%" title="${g}: ${r.k[g]}">${r.k[g]}</i>`:"").join("");
-    return `<div class="bar"><span class="lbl" title="${esc(r.c.long||r.c.label)}">${esc(r.c.label)}</span><div class="stack" title="${r.m} de ${st.N} qualificats">${segs}</div><span class="pct">${r.p==null?"—":r.p+"%"}</span></div>`;
-  }).join("");
+  const rows = BAT() ? st.per.filter(r=>r.m>=2) : st.per, solo = BAT() ? st.per.filter(r=>r.m===1) : [];
+  $("bars").innerHTML = rows.map(r=>{
+    const den = BAT() ? r.m : st.N;
+    const segs = G.map(g=>r.k[g]?`<i class="g-${g}" style="width:${100*r.k[g]/den}%" title="${GN(g)}: ${r.k[g]}">${r.k[g]}</i>`:"").join("");
+    return `<div class="bar"><span class="lbl" title="${esc(r.c.long||r.c.label)}">${esc(r.c.label)}</span><div class="stack" title="${r.m} de ${st.N} ${BAT()?"alumnes la fan":"qualificats"}">${segs}</div><span class="pct">${r.p==null?"—":r.p+"%"}</span>${BAT()?`<span class="small muted" style="min-width:5.5em">${plural(r.m,"alumne","alumnes")}</span>`:""}</div>`;
+  }).join("") + (solo.length ? `<p class="small muted" style="margin:6px 0 0">Matèries d'un sol alumne (surten a la seva fitxa): ${esc(solo.map(r=>r.c.label).join(", "))}.</p>` : "");
   const hm = Math.max(1,...st.hist);
   $("hist").innerHTML = st.hist.map((h,i)=>`<div><small>${h||""}</small><i style="height:${h?Math.max(4,100*h/hm):0}%;background:${i===0?"var(--ae)":i<3?"var(--as)":"var(--na)"}"></i></div>`).join("");
   $("histx").innerHTML = st.hist.map((_,i)=>`<span>${i}</span>`).join("");
@@ -928,7 +1156,8 @@ function visible(){
 }
 function gradeSelect(s, c, cls){
   const v = grade(s,c), dub = s.dub.has(c.key);
-  return `<select class="gsel ${dub?"dub":""} ${v?"g-"+v:""}" data-n="${s.n}" data-k="${c.key}" aria-label="${esc(c.label)} · ${esc(nameOf(s))}"><option value="">—</option>${G.map(g=>`<option ${v===g?"selected":""}>${g}</option>`).join("")}</select>`;
+  const t = BAT() ? shown(s,c) : v;
+  return `<select class="gsel ${dub?"dub":""} ${v?"g-"+v:""}" data-n="${s.n}" data-k="${c.key}" aria-label="${esc(c.label)} · ${esc(nameOf(s))}"><option value="">—</option>${GOPTS().map(g=>`<option ${t===g?"selected":""}>${g}</option>`).join("")}</select>`;
 }
 // Els comentaris d'una matèria que no és a la taula (p. ex. «MATES») passen a la matèria afegida a mà
 function remapExtra(on){
@@ -940,45 +1169,50 @@ function remapExtra(on){
 function renderExtraCard(){
   const el=$("extra-card");
   if (S.extra){
-    el.innerHTML = `<span><b>${esc(S.extra.label)}</b> afegida a mà. Tria la nota de cada alumne a la columna groga. Les que no posis surten al PDF com a desplegable.</span><button class="danger small" id="x-del">Treu ${esc(S.extra.label.toLowerCase())}</button>`;
-    $("x-del").onclick=()=>{ if (Object.keys(S.extra.g).length && !confirm(`Vols treure ${S.extra.label.toLowerCase()} i les notes que hi has posat?`)) return; remapExtra(false); S.extra=null; refreshAll(); };
+    el.innerHTML = `<span><b>${esc(S.extra.label)}</b> afegida a mà. Tria la nota de cada alumne a la columna groga. Les que no posis surten al PDF com a desplegable.</span><button class="danger small" id="x-del">Treu ${esc(S.extra.label.toLowerCase().replace(ROM,up))}</button>`;
+    $("x-del").onclick=()=>{ if (Object.keys(S.extra.g).length && !confirm(`Vols treure ${S.extra.label.toLowerCase().replace(ROM,up)} i les notes que hi has posat?`)) return; remapExtra(false); S.extra=null; refreshAll(); };
   } else {
-    el.innerHTML = `<span>${S.acta.hasMat?"Falta alguna matèria a l'acta?":"<b>Falta matemàtiques</b> a l'acta?"} Afegeix-la i posa la nota de cada alumne.</span><input id="x-nom" value="${S.acta.hasMat?"":"Matemàtiques"}" placeholder="Nom de la matèria" aria-label="Nom de la matèria"><button class="primary" id="x-add">Afegeix la matèria</button>`;
-    $("x-add").onclick=()=>{ const n=$("x-nom").value.trim(); if(!n){ $("x-nom").focus(); return; } const cn=canon(n); S.extra={key:"extra", label:n, short: cn&&SHORT[cn] ? SHORT[cn] : n.slice(0,3), canon:cn, long:n, g:{}}; remapExtra(true); refreshAll(); };
+    const fm = S.acta.hasMat || S.acta.bat;
+    el.innerHTML = `<span>${fm?"Falta alguna matèria a l'acta?":"<b>Falta matemàtiques</b> a l'acta?"} Afegeix-la i posa la nota de cada alumne.</span><input id="x-nom" value="${fm?"":"Matemàtiques"}" placeholder="Nom de la matèria" aria-label="Nom de la matèria"><button class="primary" id="x-add">Afegeix la matèria</button>`;
+    $("x-add").onclick=()=>{ const n=$("x-nom").value.trim(); if(!n){ $("x-nom").focus(); return; } const cn=canon(n); S.extra={key:"extra", label:n, short: cn&&SHORT[cn] ? SHORT[cn] : n.slice(0,3), canon:cn, long:n, g:{}, num:{}}; remapExtra(true); refreshAll(); };
   }
 }
 function renderTable(){
   const C = cols(), L = visible();
-  const head = `<tr><th>N.</th><th class="nm">Alumne</th>${C.map(c=>`<th title="${esc(c.long||c.label)}">${esc(c.short)}</th>`).join("")}<th>NA</th><th title="Té notes de reunió o accions">Notes</th></tr>`;
+  const b = BAT();
+  const head = `<tr><th>N.</th><th class="nm">Alumne</th>${C.map(c=>`<th title="${esc(c.long||c.label)}">${esc(c.short)}</th>`).join("")}${b?`<th title="Nota mitjana">Mitj.</th><th title="Matèries suspeses">Susp.</th>`:`<th>NA</th>`}<th title="Té notes de reunió o accions">Notes</th></tr>`;
   const body = L.map(s=>{
     const tds = C.map(c=>{
       if (c.key==="extra") return `<td class="extra">${gradeSelect(s,c)}</td>`;
       if (s.dub.has(c.key)) return `<td>${gradeSelect(s,c)}</td>`;
       if (c.opt) return `<td>${cell(s.g[c.key])}<span class="optc" title="${esc(S.acta.optNames[s.opt[c.key]]||s.opt[c.key]||"")}">${esc(S.acta.optNames[s.opt[c.key]]||s.opt[c.key]||"")}</span></td>`;
-      return `<td>${cell(s.g[c.key])}</td>`;
+      if (BAT() && !s.g[c.key] && !(c.fixed && c.block===(+s.curs||1))) return `<td></td>`;
+      return `<td>${cell(s.g[c.key], false, shown(s,c))}</td>`;
     }).join("");
     const has = (S.notes[s.n]||"").trim() || (S.flags[s.n]||[]).length;
-    return `<tr class="${s.n===S.sel?"sel":""}"><td class="muted">${s.n}</td><td class="nm"><button data-sel="${s.n}">${esc(nameOf(s))}</button>${psiOf(s)?` <span class="pill psi">PSI</span>`:""}</td>${tds}<td class="nacount">${naCount(s)||""}</td><td>${has?'<span class="dot" title="Té notes"></span>':""}</td></tr>`;
+    return `<tr class="${s.n===S.sel?"sel":""}"><td class="muted">${s.n}</td><td class="nm"><button data-sel="${s.n}">${esc(nameOf(s))}</button>${psiOf(s)?` <span class="pill psi">PSI</span>`:""}</td>${tds}${b?`<td class="muted">${fmt1(mitj(s))}</td>`:""}<td class="nacount">${naCount(s)||""}</td><td>${has?'<span class="dot" title="Té notes"></span>':""}</td></tr>`;
   }).join("");
-  $("tbl").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="${C.length+4}" class="muted" style="padding:18px">Cap alumne amb aquest filtre.</td></tr>`}</tbody>`;
+  $("tbl").innerHTML = `<thead>${head}</thead><tbody>${body || `<tr><td colspan="${C.length+(b?5:4)}" class="muted" style="padding:18px">Cap alumne amb aquest filtre.</td></tr>`}</tbody>`;
 }
 function tira(s){
   const C=cols(), k={AE:0,AN:0,AS:0,NA:0}; let q=0; C.forEach(c=>{ const g=grade(s,c); if(g){k[g]++;q++;} });
-  return `<div><div class="stack" title="${G.map(g=>k[g]+" "+g).join(", ")}">${G.map(g=>k[g]?`<i class="g-${g}" style="width:${100*k[g]/C.length}%">${k[g]} ${g}</i>`:"").join("")}</div><p class="small muted" style="margin:4px 0 0">De ${plural(C.length,"matèria","matèries")}: ${G.filter(g=>k[g]).map(g=>`${k[g]} ${g}`).join(", ")}${q<C.length?`, ${C.length-q} sense nota`:""}</p></div>`;
+  const n = BAT() ? q : C.length;   // a batxillerat, només les matèries que fa
+  const lab = g => BAT() ? `${k[g]} × ${GN(g)}` : `${k[g]} ${g}`;
+  return `<div><div class="stack" title="${G.map(g=>k[g]+" "+GN(g)).join(", ")}">${G.map(g=>k[g]?`<i class="g-${g}" style="width:${100*k[g]/Math.max(1,n)}%">${BAT()?k[g]:lab(g)}</i>`:"").join("")}</div><p class="small muted" style="margin:4px 0 0">De ${plural(n,"matèria","matèries")}: ${G.filter(g=>k[g]).map(lab).join(", ")}${q<n?`, ${n-q} sense nota`:""}</p></div>`;
 }
 function renderDetail(){
   const s = S.acta.students.find(x=>x.n===S.sel), d=$("detail");
   if (!s){ d.innerHTML = `<p class="muted">Tria un alumne de la llista.</p>`; return; }
-  const C = cols();
+  const C = BAT() ? cols().filter(c=>grade(s,c) || s.dub.has(c.key) || c.key==="extra" || c.fixed && c.block===(+s.curs||1)) : cols();
   const tags = Object.entries(s.tags).map(([t,subs])=>`<span class="pill ${t==="assist"?"warn":t==="psi"?"psi":""}" title="${esc(subs.join(", "))}">${esc(TAGL[t])} · ${subs.length}</span>`).join("");
   const fl = S.flags[s.n]||[];
   const psiTxt = psiOf(s) ? `<div class="psibox"><b>PSI</b>${psiType(s)?": "+esc(psiType(s)):""}. Matèries que diuen al comentari que l'avaluen segons el PSI: <b>${esc((s.tags.psi||[]).map(x=>sentence(x).toLowerCase()).join(", ")||"cap")}</b>.</div>` : "";
   d.innerHTML = `
-    <div class="dhead"><div><p class="eyebrow">Núm. ${s.n} · ${plural(naCount(s),"NA","NA")}</p><h2>${esc(nameOf(s))} ${psiOf(s)?`<span class="pill psi">PSI</span>`:""}</h2></div>
+    <div class="dhead"><div><p class="eyebrow">Núm. ${s.n} · ${tNA(naCount(s))}${BAT()?` · mitjana ${fmt1(mitj(s))}`:""}</p><h2>${esc(nameOf(s))} ${psiOf(s)?`<span class="pill psi">PSI</span>`:""}</h2></div>
     <div class="nav2"><button id="prev" aria-label="Alumne anterior">‹</button><button id="next" aria-label="Alumne següent">›</button></div></div>
     <div><h3 style="margin-bottom:6px">Recompte</h3>${tira(s)}</div>
     <div><h3 style="margin-bottom:6px">Per matèria</h3>
-    <div class="minigrid">${C.map(c=>`<div title="${esc(c.long||c.label)}${c.opt&&s.opt[c.key]?" · "+esc(S.acta.optNames[s.opt[c.key]]||s.opt[c.key]):""}">${esc(c.opt&&s.opt[c.key]?s.opt[c.key]:c.short)}${cell(grade(s,c), s.dub.has(c.key))}</div>`).join("")}</div></div>
+    <div class="minigrid">${C.map(c=>`<div title="${esc(c.long||c.label)}${c.opt&&s.opt[c.key]?" · "+esc(S.acta.optNames[s.opt[c.key]]||s.opt[c.key]):""}">${esc(c.opt&&s.opt[c.key]?s.opt[c.key]:c.short)}${cell(grade(s,c), s.dub.has(c.key), shown(s,c))}</div>`).join("")}</div></div>
     ${psiTxt}
     ${tags?`<div class="tagrow">${tags}</div>`:`<p class="small muted" style="margin:0">Cap aspecte a millorar repetit als comentaris.</p>`}
     ${s.exams.length?`<p class="small muted" style="margin:0">Notes d'examen citades: ${esc(s.exams.map(e=>`${sentence(e[0]).toLowerCase()} ${e[1]}`).join(", "))}</p>`:""}
@@ -1009,8 +1243,9 @@ $("tbl").addEventListener("click", e=>{ const b=e.target.closest("[data-sel]"); 
 $("tbl").addEventListener("change", e=>{
   const t=e.target; if (!t.dataset.k) return;
   const n=+t.dataset.n, k=t.dataset.k, s=S.acta.students.find(x=>x.n===n);
-  if (k==="extra"){ if (t.value) S.extra.g[n]=t.value; else delete S.extra.g[n]; }
-  else { s.g[k]=t.value||null; s.dub.delete(k); toast("Nota corregida"); }
+  const g = t.value ? (BAT() ? band(t.value) : t.value) : null;
+  if (k==="extra"){ if (g){ S.extra.g[n]=g; S.extra.num[n]=t.value; } else { delete S.extra.g[n]; delete S.extra.num[n]; } }
+  else { s.g[k]=g; if (s.num){ if (g) s.num[k]=t.value; else delete s.num[k]; } s.dub.delete(k); toast("Nota corregida"); }
   renderTable(); renderDetail();
 });
 document.querySelectorAll("#filt button").forEach(b=>b.onclick=()=>{ S.filt=b.dataset.f; document.querySelectorAll("#filt button").forEach(x=>x.setAttribute("aria-pressed", x===b)); const L=visible(); if (L.length && !L.some(s=>s.n===S.sel)) S.sel=L[0].n; refreshAl(); });
@@ -1037,7 +1272,7 @@ function obre(){
   checkReady(); if ($("b-obre").disabled) return;
   matchPsi(); $("vista").dataset.oberta="1";
   $("inici").hidden=true; $("vista").hidden=false; $("accions").hidden=false;
-  renderHead(); tab(S.tab||"grup"); window.scrollTo({top:0});
+  applyTerms(); renderHead(); tab(S.tab||"grup"); window.scrollTo({top:0});
 }
 async function loadActa(file){
   if (!file) return;
@@ -1187,8 +1422,8 @@ async function makePdf(){
     if (sub) { const sw=width(sub,B,7.5); txt(sub, W-M-sw, H-M+4, {size:7.5, font:B, color:PC.muted}); }
     y = H-M-14;
   }
-  const gradeBox = (g, x, yy, w, h, dub) => {
-    if (g){ page.drawRectangle({x,y:yy,width:w,height:h,color:PC[g],borderRadius:3}); const tw=width(g+(dub?"?":""),B,8.5); page.drawText(g+(dub?"?":""),{x:x+(w-tw)/2,y:yy+(h-6.5)/2,size:8.5,font:B,color:PC[g+"i"]}); }
+  const gradeBox = (g, x, yy, w, h, dub, gt) => {
+    if (g){ const lab=(gt||g)+(dub?"?":""); page.drawRectangle({x,y:yy,width:w,height:h,color:PC[g],borderRadius:3}); const tw=width(lab,B,8.5); page.drawText(lab,{x:x+(w-tw)/2,y:yy+(h-6.5)/2,size:8.5,font:B,color:PC[g+"i"]}); }
     else { page.drawRectangle({x,y:yy,width:w,height:h,borderColor:PC.line,borderWidth:1,borderDashArray:[2,2],borderRadius:3}); const tw=width("—",F,8.5); page.drawText("—",{x:x+(w-tw)/2,y:yy+(h-6.5)/2,size:8.5,font:F,color:PC.muted}); }
     if (dub) page.drawRectangle({x:x-1,y:yy-1,width:w+2,height:h+2,borderColor:PC.warn,borderWidth:1.2,borderRadius:3});
   };
@@ -1208,18 +1443,22 @@ async function makePdf(){
   y-=74;
   const yTop=y, lw=CW*0.6, rx=M+lw+28, rw=CW-lw-28;
   txt("Resultats per matèria", M, y, {font:T,size:12}); y-=20;
-  const rowH = Math.min(26, (y-M-40)/Math.max(1,st.per.length)), bh0=Math.min(15,rowH-5);
-  const bx=M+104, bw=lw-104-40;
-  st.per.forEach(r=>{
-    txt(r.c.label, M, y-1, {size:8.8, font:B}); let x=bx;
+  const prow = BAT() ? st.per.filter(r=>r.m>=2) : st.per, psolo = BAT() ? st.per.filter(r=>r.m===1) : [];
+  const rowH = Math.min(26, (y-M-40-(psolo.length?22:0))/Math.max(1,prow.length)), bh0=Math.min(15,rowH-5);
+  const bx=M+104, bw=lw-104-(BAT()?62:40);
+  prow.forEach(r=>{
+    const den = BAT() ? r.m : st.N;
+    let lab = r.c.label; while (lab.length>4 && width(lab,B,8.8)>100) lab = lab.slice(0,-2).trimEnd()+"…";
+    txt(lab, M, y-1, {size:8.8, font:B}); let x=bx;
     page.drawRectangle({x:bx,y:y-4,width:bw,height:bh0,color:PC.none,borderRadius:2});
-    G.forEach(g=>{ if(!r.k[g]) return; const w=bw*r.k[g]/st.N; page.drawRectangle({x,y:y-4,width:w,height:bh0,color:PC[g]}); if (w>10){ const s=String(r.k[g]), tw=width(s,B,7.5); page.drawText(s,{x:x+(w-tw)/2,y:y-4+(bh0-5.5)/2,size:7.5,font:B,color:PC[g+"i"]}); } x+=w; });
-    const p = r.p==null?"—":r.p+"%"; txt(p, M+lw-width(p,F,8.5), y-1, {size:8.5,color:PC.muted});
+    G.forEach(g=>{ if(!r.k[g]) return; const w=bw*r.k[g]/den; page.drawRectangle({x,y:y-4,width:w,height:bh0,color:PC[g]}); if (w>10){ const s=String(r.k[g]), tw=width(s,B,7.5); page.drawText(s,{x:x+(w-tw)/2,y:y-4+(bh0-5.5)/2,size:7.5,font:B,color:PC[g+"i"]}); } x+=w; });
+    const p = (r.p==null?"—":r.p+"%")+(BAT()?` · ${r.m}`:""); txt(p, M+lw-width(p,F,8.5), y-1, {size:8.5,color:PC.muted});
     y-=rowH;
   });
-  let lx=M; G.forEach(g=>{ page.drawRectangle({x:lx,y:y-1,width:7,height:7,color:PC[g],borderRadius:1.5}); txt(g,lx+10,y,{size:7.5,color:PC.muted}); lx+=36; }); txt("% = assoliment (AS o més)", lx, y, {size:7.5,color:PC.muted});
+  if (psolo.length){ const t = "D'un sol alumne: "+psolo.map(r=>r.c.label).join(", ")+"."; wrap(t,F,7.5,lw).slice(0,2).forEach(l=>{ txt(l, M, y+2, {size:7.5,color:PC.muted}); y-=10; }); y-=2; }
+  let lx=M; G.forEach(g=>{ page.drawRectangle({x:lx,y:y-1,width:7,height:7,color:PC[g],borderRadius:1.5}); txt(GN(g),lx+10,y,{size:7.5,color:PC.muted}); lx+=36; }); txt(BAT()?"% = aprovats (5 o més) · alumnes que la fan":"% = assoliment (AS o més)", lx, y, {size:7.5,color:PC.muted});
   const yBottom = y;
-  page.drawText("Quants NA té cada alumne",{x:rx,y:yTop,size:12,font:T,color:PC.fg});
+  page.drawText(BAT()?"Quantes suspeses té cada alumne":"Quants NA té cada alumne",{x:rx,y:yTop,size:12,font:T,color:PC.fg});
   const hh = yTop-yBottom-70, base=yBottom+30, hmax=Math.max(1,...st.hist), n=st.hist.length, gap=6, cw=(rw-(n-1)*gap)/n;
   st.hist.forEach((h,i)=>{
     const bh=h?Math.max(3,hh*h/hmax):0, x=rx+i*(cw+gap);
@@ -1228,7 +1467,7 @@ async function makePdf(){
     const s=String(i), tw=width(s,F,8); page.drawText(s,{x:x+(cw-tw)/2,y:base-12,size:8,font:F,color:PC.muted});
   });
   page.drawLine({start:{x:rx,y:base},end:{x:rx+rw,y:base},thickness:.7,color:PC.line});
-  page.drawText("Eix horitzontal: nombre de NA. Eix vertical: alumnes.",{x:rx,y:yBottom,size:7.5,font:F,color:PC.muted});
+  page.drawText(BAT()?"Eix horitzontal: nombre de suspeses. Eix vertical: alumnes.":"Eix horitzontal: nombre de NA. Eix vertical: alumnes.",{x:rx,y:yBottom,size:7.5,font:F,color:PC.muted});
 
   // ---------- Pàgina 2 del grup, en dues columnes ----------
   // Esquerra: punts per comentar. Dreta: què repeteixen els comentaris i dades per revisar.
@@ -1266,33 +1505,36 @@ async function makePdf(){
   for (const s of A.students){
     newPage(); header(titol);
     const id = String(s.n).padStart(2,"0");
-    txt(`Núm. ${s.n} · ${plural(naCount(s),"NA","NA")}`, M, y, {size:8, font:B, color:PC.muted}); y-=22;
+    txt(`Núm. ${s.n} · ${tNA(naCount(s))}${BAT()?` · mitjana ${fmt1(mitj(s))}`:""}`, M, y, {size:8, font:B, color:PC.muted}); y-=22;
     txt(nameOf(s), M, y, {font:T, size:18}); let nx = M+width(nameOf(s),T,18)+12;
     if (psiOf(s)){ const lab = S.psiPdf && psiType(s) ? "PSI · "+psiType(s) : "PSI"; nx += pill(lab, nx, y+3, "psi", 8.5)+12; }
     if (C.some(c=>c.opt)){ const oc=C.filter(c=>c.opt).map(c=>s.opt[c.key]?`${s.opt[c.key]} = ${A.optNames[s.opt[c.key]]||s.opt[c.key]}`:"").filter(Boolean); if (oc.length) txt("Optativa: "+oc.join(", "), nx, y+3, {size:8,color:PC.muted}); }
     y-=24;
     // Fila 1: recompte (quantes AE, AN, AS i NA té). Fila 2: la nota de cada matèria.
-    const LW=82, gx=M+LW, n=C.length, gw=Math.min(60,(CW-LW-(n-1)*7)/n), gridW=n*(gw+7)-7;
-    { const k={AE:0,AN:0,AS:0,NA:0}; let q=0; C.forEach(c=>{ const g=grade(s,c); if(g){k[g]++;q++;} });
+    // A batxillerat, només les matèries que fa l'alumne
+    const CS = BAT() ? C.filter(c=>grade(s,c) || s.dub.has(c.key) || c.key==="extra" || c.fixed && c.block===(+s.curs||1)) : C;
+    const LW=82, gx=M+LW, n=CS.length, gw=Math.min(60,(CW-LW-(n-1)*7)/n), gridW=n*(gw+7)-7;
+    { const k={AE:0,AN:0,AS:0,NA:0}; let q=0; CS.forEach(c=>{ const g=grade(s,c); if(g){k[g]++;q++;} });
+      const lab = g => BAT() ? `${k[g]} × ${GN(g)}` : `${k[g]} ${g}`;
       txt("RECOMPTE", M, y-7, {size:7,font:B,color:PC.muted});
       const sw = Math.min(gridW, CW*0.5), sh=17; let x=gx;
       page.drawRectangle({x:gx,y:y-11,width:sw,height:sh,color:PC.none,borderRadius:3});
-      G.forEach(g=>{ if(!k[g]) return; const w=sw*k[g]/n; page.drawRectangle({x,y:y-11,width:w,height:sh,color:PC[g]}); const t=`${k[g]} ${g}`, tw=width(t,B,8.5); if (w>tw+6) page.drawText(t,{x:x+(w-tw)/2,y:y-11+(sh-6.2)/2,size:8.5,font:B,color:PC[g+"i"]}); x+=w; });
-      const info = `de ${plural(n,"matèria","matèries")}: ${G.filter(g=>k[g]).map(g=>`${k[g]} ${g}`).join(", ")}${q<n?`, ${n-q} sense nota`:""}`;
+      G.forEach(g=>{ if(!k[g]) return; const w=sw*k[g]/n; page.drawRectangle({x,y:y-11,width:w,height:sh,color:PC[g]}); const t=lab(g), tw=width(t,B,8.5); if (w>tw+6) page.drawText(t,{x:x+(w-tw)/2,y:y-11+(sh-6.2)/2,size:8.5,font:B,color:PC[g+"i"]}); x+=w; });
+      const info = `de ${plural(n,"matèria","matèries")}: ${G.filter(g=>k[g]).map(lab).join(", ")}${q<n?`, ${n-q} sense nota`:""}`;
       txt(info, gx+sw+12, y-6, {size:8.5,color:PC.muted});
       y-=30; }
     page.drawLine({start:{x:M,y:y+9},end:{x:gx+gridW,y:y+9},thickness:.5,color:PC.line,dashArray:[2,2]});
     txt("PER MATÈRIA", M, y-15, {size:7,font:B,color:PC.muted});
-    C.forEach((c,i)=>{
+    CS.forEach((c,i)=>{
       const x=gx+i*(gw+7); const lab = c.opt && s.opt[c.key] ? s.opt[c.key] : c.short;
       const tw=width(lab,B,7); page.drawText(lab,{x:x+(gw-tw)/2,y,size:7,font:B,color:PC.muted});
       const g=grade(s,c);
       if (c.key==="extra" && !g){
         const dd = form.createDropdown(`nota_${id}_${(c.short||"extra").toLowerCase().replace(/[^a-z0-9]/g,"")}`);
-        dd.setOptions(["","AE","AN","AS","NA"]); dd.select("");
+        dd.setOptions([""].concat(GOPTS())); dd.select("");
         dd.addToPage(page,{x, y:y-22, width:gw, height:17, font:F, borderColor:PC.amb, borderWidth:1, backgroundColor:PC.ambSoft});
         dd.setFontSize(8.5);
-      } else gradeBox(g, x, y-21, gw, 16, s.dub.has(c.key));
+      } else gradeBox(g, x, y-21, gw, 16, s.dub.has(c.key), shown(s,c));
     });
     y-=42;
     if (psiOf(s)){

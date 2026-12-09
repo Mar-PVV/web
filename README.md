@@ -419,6 +419,13 @@ El **visualitzador d'actes** (`acta/index.html`, amb el CSS i el JavaScript a di
   Els noms llargs de les matèries surten de l'annex «Codificacions»; les optatives,
   de la llegenda `NOM [CODI]` de la capçalera. Els comentaris es llegeixen des de
   «Comentaris individuals…» i es treu el peu de pàgina que es repeteix.
+- **Acta de batxillerat** (es reconeix per «Matèries de 1r curs / de 2n curs»): notes numèriques,
+  capçalera en dos nivells (etiquetes en dues línies o enganxades) i columnes Oblig/Mod/Opt amb el
+  codi de la matèria de cada alumne i la nota. No hi ha cap llista fixa de matèries: es fa una columna
+  per codi i tipus (Opt1 MA ≠ Oblig MA). Els noms surten de la llegenda de l'acta; si no n'hi ha,
+  de `BAT_CODES` (només per al nom) i es diu a l'avís. Per als gràfics, les notes es compten en
+  trams (9-10, 7-8, 5-6, <5) i es mostra la mitjana de cada alumne. Les columnes de 2n (o de 1r)
+  només surten si algú hi té nota.
 - **CSV de PSI:** separador `,` `;` o tabulador. Accepta el format de l'exemple
   (primera columna amb el nom «Nom Cognoms», sense títol; columna `PSI` amb el tipus,
   en blanc si no en té) i també columnes amb títol (`Alumne`, `PSI` Sí/No, `Tipus`).
