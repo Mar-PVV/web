@@ -498,7 +498,11 @@ const slotGroup = h => /^Oblig/i.test(h) ? "Oblig" : /^Mod/i.test(h) ? "Mod" : /
 const BAT_CODES = {MA:"Matemàtiques",MCS:"Matemàtiques aplicades a les ciències socials",BI:"Biologia",GE:"Geologia i ciències ambientals",QU:"Química",FI:"Física",
   TE:"Tecnologia i enginyeria",TI:"Tecnologia i enginyeria",DT:"Dibuix tècnic",EC:"Economia",EE:"Economia de l'empresa",LL:"Llatí",GR:"Grec",HA:"Història de l'art",
   HMC:"Història del món contemporani",GEO:"Geografia",LU:"Literatura universal",FR:"Francès",AL:"Alemany",IT:"Italià",PSI:"Psicologia",PSO:"Psicologia",CAD:"Cultura audiovisual",
-  ANA:"Anatomia aplicada",MU:"Música",DA:"Dibuix artístic",EM:"Empresa i disseny de models de negoci",CTM:"Ciències de la terra i del medi ambient",FIL:"Filosofia"};
+  ANA:"Anatomia aplicada",MU:"Música",DA:"Dibuix artístic",EM:"Empresa i disseny de models de negoci",CTM:"Ciències de la terra i del medi ambient",FIL:"Filosofia",
+  MP:"Matemàtiques aplicades a les ciències socials",ECO:"Economia",HMO:"Història del món contemporani",HAR:"Història de l'art",HFI:"Història de la filosofia",HIS:"Història",
+  TR:"Treball de recerca",LC:"Llengua catalana i literatura",LE:"Llengua castellana i literatura",AN:"Llengua estrangera (anglès)",EF:"Educació física",FRA:"Francès"};
+// «MA1», «QU2»…: el número del final és el curs
+const batCode = c => BAT_CODES[c] || BAT_CODES[String(c).replace(/[12]$/,"")] || "";
 
 function parseBatTable(pages){
   const heads = new Map(), studs = new Map();
@@ -860,7 +864,7 @@ function buildBat(T, allLines, warn){
   const guessed = [];
   const cols = used.map(d=>{
     let long = names[d.code] ? names[d.code].replace(/\s+/g," ") : "";
-    if (!long && !d.fixed && BAT_CODES[d.code]){ long = BAT_CODES[d.code]; guessed.push(`${d.code} = ${long}`); }
+    if (!long && !d.fixed && batCode(d.code)){ long = batCode(d.code); guessed.push(`${d.code} = ${long}`); }
     const cn = canon(long) || canon(d.code);
     let label = d.fixed ? (cn ? LABEL[cn] : (long ? sentence(long) : d.code)) : (long ? sentence(long) : d.code);
     let short = d.fixed && cn ? SHORT[cn] : d.code;
@@ -870,7 +874,7 @@ function buildBat(T, allLines, warn){
     return {key:d.key, code:d.code, opt:false, canon:cn, label, short, long: long ? sentence(long) : (cn ? LABEL[cn] : d.code), block:d.block, fixed:d.fixed};
   });
   if (guessed.length) warn.push(`L'acta no porta la llegenda dels codis; he posat el nom més habitual: ${[...new Set(guessed)].join(", ")}. Si algun no és correcte, digues-m'ho.`);
-  const missing = cols.filter(c=>!names[c.code] && !c.canon && !BAT_CODES[c.code]).map(c=>c.code);
+  const missing = cols.filter(c=>!names[c.code] && !c.canon && !batCode(c.code)).map(c=>c.code);
   if (missing.length) warn.push(`No he trobat el nom llarg d'aquests codis a l'acta: ${missing.join(", ")}. Surten amb el codi.`);
   students.forEach(s=>{ Object.keys(s.g).forEach(k=>{ if (!cols.some(c=>c.key===k)){ delete s.g[k]; delete s.num[k]; } }); });
   return {cols, students};
