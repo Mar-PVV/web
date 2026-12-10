@@ -1,6 +1,6 @@
 /* Generat per publica.sh — no editar a mà */
 window.DADES = {
-  "generat": "08/12/2026",
+  "generat": "10/12/2026",
   "cursos": {
     "3eso": {
       "nom": "3r d'ESO",
@@ -31,17 +31,23 @@ window.DADES = {
             {
               "tipus": "Activitats",
               "fitxer": "pdf/batx/2 Funcions/Activitats - Funcions.pdf",
-              "mida": "329 kB"
+              "mida": "434 kB"
             }
           ],
-          "enLinia": 59
+          "enLinia": 81
         },
         {
           "num": 3,
           "nom": "Límits i continuïtat de funcions",
           "color": "#FFAC78",
-          "docs": [],
-          "properament": true
+          "docs": [
+            {
+              "tipus": "Activitats",
+              "fitxer": "pdf/batx/3 Límits i continuïtat de funcions/Activitats - Límits i continuïtat de funcions.pdf",
+              "mida": "184 kB"
+            }
+          ],
+          "enLinia": 15
         },
         {
           "num": 4,

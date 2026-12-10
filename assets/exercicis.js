@@ -89,7 +89,7 @@
   const ENLLAC_PDF = document.getElementById('baixa');
 
   Promise.all([
-    fetch('assets/exercicis-batx.json?v=c9983d08')
+    fetch('assets/exercicis-batx.json?v=194fe06a')
       .then(r => { if (!r.ok) throw new Error(); return r.json(); }),
     videos,
   ])

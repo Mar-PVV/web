@@ -2434,6 +2434,659 @@
        ]
       }
      ]
+    },
+    {
+     "titol": "Funció inversa",
+     "exercicis": [
+      {
+       "num": 60,
+       "nivell": 1,
+       "enunciat": "Calcula la funció inversa i verifica que $(f\\circ f^{-1})(x) = x$:",
+       "parts": [
+        "$f(x) = 3x - 2$",
+        "$g(x) = \\dfrac{x+5}{2}$",
+        "$h(x) = 4x + 7$",
+        "$p(x) = \\dfrac{2x-1}{3}$"
+       ],
+       "solucio": "Escrivim $y=f(x)$, aïllem la $x$ i, al final, canviem el nom de les variables.",
+       "solucioParts": [
+        "\\[\n  y=3x-2\\Rightarrow y+2=3x\\Rightarrow x=\\frac{y+2}{3}.\n  \\] $f^{-1}(x)=\\dfrac{x+2}{3}$.<br><br>  Verificació: $f\\!\\left[\\dfrac{x+2}{3}\\right]=3\\cdot\\dfrac{x+2}{3}-2=x+2-2=x$ ✓.",
+        "\\[\n  y=\\frac{x+5}{2}\\Rightarrow 2y=x+5\\Rightarrow x=2y-5.\n  \\] $g^{-1}(x)=2x-5$.<br><br>  Verificació: $g(2x-5)=\\dfrac{2x-5+5}{2}=\\dfrac{2x}{2}=x$ ✓.",
+        "\\[\n  y=4x+7\\Rightarrow y-7=4x\\Rightarrow x=\\frac{y-7}{4}.\n  \\] $h^{-1}(x)=\\dfrac{x-7}{4}$.<br><br>  Verificació: $h\\!\\left[\\dfrac{x-7}{4}\\right]=4\\cdot\\dfrac{x-7}{4}+7=x-7+7=x$ ✓.",
+        "\\[\n  y=\\frac{2x-1}{3}\\Rightarrow 3y=2x-1\\Rightarrow x=\\frac{3y+1}{2}.\n  \\] $p^{-1}(x)=\\dfrac{3x+1}{2}$.<br><br>  Verificació: $p\\!\\left[\\dfrac{3x+1}{2}\\right]=\\dfrac{2\\cdot\\frac{3x+1}{2}-1}{3}=\\dfrac{3x+1-1}{3}=x$ ✓."
+       ]
+      },
+      {
+       "num": 61,
+       "nivell": 1,
+       "enunciat": "Calcula la funció inversa de les funcions irracionals i indica el domini de la inversa:",
+       "parts": [
+        "$f(x) = \\sqrt{x}$,   $x \\geq 0$",
+        "$g(x) = \\sqrt{x-2}$,   $x \\geq 2$",
+        "$h(x) = \\sqrt{2x+4}$,   $x \\geq -2$",
+        "$p(x) = \\sqrt{3-x}$,   $x \\leq 3$"
+       ],
+       "solucio": "Elevem al quadrat per treure l'arrel. Com que una arrel quadrada mai és negativa, la $y$ de partida és $y\\geq0$: per això el domini de la inversa és $[0,+\\infty)$ en tots els casos.",
+       "solucioParts": [
+        "\\[\n  y=\\sqrt{x}\\Rightarrow x=y^2,\\ \\text{amb } y\\geq0.\n  \\] $f^{-1}(x)=x^2$,   $D(f^{-1})=[0,+\\infty)$.",
+        "\\[\n  y=\\sqrt{x-2}\\Rightarrow y^2=x-2\\Rightarrow x=y^2+2,\\ \\text{amb } y\\geq0.\n  \\] $g^{-1}(x)=x^2+2$,   $D(g^{-1})=[0,+\\infty)$.",
+        "\\[\n  y=\\sqrt{2x+4}\\Rightarrow y^2=2x+4\\Rightarrow x=\\frac{y^2-4}{2},\\ \\text{amb } y\\geq0.\n  \\] $h^{-1}(x)=\\dfrac{x^2-4}{2}$,   $D(h^{-1})=[0,+\\infty)$.",
+        "\\[\n  y=\\sqrt{3-x}\\Rightarrow y^2=3-x\\Rightarrow x=3-y^2,\\ \\text{amb } y\\geq0.\n  \\] $p^{-1}(x)=3-x^2$,   $D(p^{-1})=[0,+\\infty)$."
+       ]
+      },
+      {
+       "num": 62,
+       "nivell": 2,
+       "enunciat": "Calcula la funció inversa de les funcions racionals:",
+       "parts": [
+        "$f(x) = \\dfrac{2x+5}{x-1}$",
+        "$g(x) = \\dfrac{x+3}{2x-1}$",
+        "$h(x) = \\dfrac{3x}{x+4}$",
+        "$p(x) = \\dfrac{x-2}{3x+1}$"
+       ],
+       "solucio": "Multipliquem en creu, passem a un costat tots els termes que tenen $x$, traiem $x$ factor comú i aïllem.",
+       "solucioParts": [
+        "\\[\n  y(x-1)=2x+5\\Rightarrow xy-y=2x+5\\Rightarrow xy-2x=y+5\\Rightarrow x(y-2)=y+5\\Rightarrow x=\\frac{y+5}{y-2}.\n  \\] $f^{-1}(x)=\\dfrac{x+5}{x-2}$.",
+        "\\[\n  y(2x-1)=x+3\\Rightarrow 2xy-y=x+3\\Rightarrow 2xy-x=y+3\\Rightarrow x(2y-1)=y+3\\Rightarrow x=\\frac{y+3}{2y-1}.\n  \\] $g^{-1}(x)=\\dfrac{x+3}{2x-1}$. És la mateixa expressió que $g$: $g$ és la seva pròpia inversa.",
+        "\\[\n  y(x+4)=3x\\Rightarrow xy+4y=3x\\Rightarrow xy-3x=-4y\\Rightarrow x(y-3)=-4y\\Rightarrow x=\\frac{-4y}{y-3}=\\frac{4y}{3-y}.\n  \\] $h^{-1}(x)=\\dfrac{4x}{3-x}$.",
+        "\\[\n  y(3x+1)=x-2\\Rightarrow 3xy+y=x-2\\Rightarrow 3xy-x=-y-2\\Rightarrow x(3y-1)=-y-2\\Rightarrow x=\\frac{-y-2}{3y-1}=\\frac{y+2}{1-3y}.\n  \\] $p^{-1}(x)=\\dfrac{x+2}{1-3x}$."
+       ]
+      },
+      {
+       "num": 63,
+       "nivell": 2,
+       "enunciat": "Calcula la funció inversa de les funcions següents i comprova el resultat fent la composició:",
+       "parts": [
+        "$f(x) = \\sqrt[3]{x+2}$",
+        "$g(x) = 2+\\sqrt[3]{x-1}$",
+        "$h(x) = 5-\\sqrt{2x}$,   $x\\geq0$",
+        "$p(x) = \\dfrac{4}{2x-6}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "Elevem al cub per treure l'arrel cúbica: \\[\n  y=\\sqrt[3]{x+2}\\Rightarrow y^3=x+2\\Rightarrow x=y^3-2.\n  \\] $f^{-1}(x)=x^3-2$.<br><br>  Comprovació: $f\\left(x^3-2\\right)=\\sqrt[3]{x^3-2+2}=\\sqrt[3]{x^3}=x$ ✓.",
+        "Primer aïllem l'arrel i després elevem al cub: \\[\n  y=2+\\sqrt[3]{x-1}\\Rightarrow y-2=\\sqrt[3]{x-1}\\Rightarrow (y-2)^3=x-1\\Rightarrow x=(y-2)^3+1.\n  \\] $g^{-1}(x)=(x-2)^3+1$.<br><br>  Comprovació: $g\\left((x-2)^3+1\\right)=2+\\sqrt[3]{(x-2)^3}=2+x-2=x$ ✓.",
+        "Aïllem l'arrel. Com que $\\sqrt{2x}\\geq0$, cal que $5-y\\geq0$, és a dir, $y\\leq5$: \\[\n  y=5-\\sqrt{2x}\\Rightarrow\\sqrt{2x}=5-y\\Rightarrow 2x=(5-y)^2\\Rightarrow x=\\frac{(5-y)^2}{2}.\n  \\] $h^{-1}(x)=\\dfrac{(5-x)^2}{2}$,   $D(h^{-1})=(-\\infty,5]$.<br><br>  Comprovació: $h\\!\\left[\\dfrac{(5-x)^2}{2}\\right]=5-\\sqrt{(5-x)^2}=5-(5-x)=x$ ✓ (perquè $5-x\\geq0$).",
+        "\\[\n  y(2x-6)=4\\Rightarrow 2xy-6y=4\\Rightarrow 2xy=6y+4\\Rightarrow x=\\frac{6y+4}{2y}=\\frac{3y+2}{y}.\n  \\] $p^{-1}(x)=\\dfrac{3x+2}{x}$.<br><br>  Comprovació: $p\\!\\left[\\dfrac{3x+2}{x}\\right]=\\dfrac{4}{2\\cdot\\frac{3x+2}{x}-6}=\\dfrac{4}{\\frac{6x+4-6x}{x}}=\\dfrac{4}{\\frac{4}{x}}=x$ ✓."
+       ]
+      },
+      {
+       "num": 64,
+       "nivell": 2,
+       "enunciat": "Per a cada parella de funcions, verifica que $g = f^{-1}$ comprovant que $(f\\circ g)(x) = x$ i $(g\\circ f)(x) = x$:",
+       "parts": [
+        "$f(x) = \\dfrac{x-1}{x+1}$ i $g(x) = \\dfrac{x+1}{1-x}$",
+        "$f(x) = \\sqrt{x+3}$ ($x\\geq-3$) i $g(x) = x^2-3$ ($x\\geq0$)"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  (f\\circ g)(x)=f\\!\\left[\\frac{x+1}{1-x}\\right]=\\dfrac{\\dfrac{x+1}{1-x}-1}{\\dfrac{x+1}{1-x}+1}=\\dfrac{\\dfrac{x+1-1+x}{1-x}}{\\dfrac{x+1+1-x}{1-x}}=\\frac{2x}{2}=x~\\checkmark\n  \\] \\[\n  (g\\circ f)(x)=g\\!\\left[\\frac{x-1}{x+1}\\right]=\\dfrac{\\dfrac{x-1}{x+1}+1}{1-\\dfrac{x-1}{x+1}}=\\dfrac{\\dfrac{x-1+x+1}{x+1}}{\\dfrac{x+1-x+1}{x+1}}=\\frac{2x}{2}=x~\\checkmark\n  \\]",
+        "\\[\n  (f\\circ g)(x)=f\\left(x^2-3\\right)=\\sqrt{x^2-3+3}=\\sqrt{x^2}=x~\\checkmark \\quad (\\text{perquè } x\\geq0)\n  \\] \\[\n  (g\\circ f)(x)=g\\left(\\sqrt{x+3}\\right)=\\left(\\sqrt{x+3}\\right)^2-3=x+3-3=x~\\checkmark\n  \\]"
+       ]
+      },
+      {
+       "num": 65,
+       "nivell": 2,
+       "enunciat": "Sigui $f(x)=\\sqrt{x+1}$, amb $x\\geq-1$.",
+       "parts": [
+        "Calcula $f^{-1}(x)$ i el seu domini.",
+        "Calcula $f(-1)$, $f(0)$ i $f(3)$, i comprova que $f^{-1}$ transforma cada resultat en el valor de partida.",
+        "Representa $f$, $f^{-1}$ i la recta $y=x$ en els mateixos eixos. Quina relació hi ha entre les dues gràfiques?"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  y=\\sqrt{x+1}\\Rightarrow y^2=x+1\\Rightarrow x=y^2-1,\\ \\text{amb } y\\geq0.\n  \\] $f^{-1}(x)=x^2-1$,   $D(f^{-1})=[0,+\\infty)$.",
+        "$f(-1)=0$, $f(0)=1$ i $f(3)=2$.<br><br>  $f^{-1}(0)=-1$, $f^{-1}(1)=0$ i $f^{-1}(2)=3$ ✓.",
+        "Als punts $(-1,0)$, $(0,1)$ i $(3,2)$ de $f$ els corresponen els punts $(0,-1)$, $(1,0)$ i $(2,3)$ de $f^{-1}$, amb les coordenades intercanviades. Les dues gràfiques són simètriques respecte de la recta $y=x$. <img class=\"grafic\" src=\"assets/grafics/g-1a2eac514ec9.svg\" alt=\"gràfic\" loading=\"lazy\">"
+       ]
+      },
+      {
+       "num": 66,
+       "nivell": 1,
+       "enunciat": "Observa la gràfica de la funció $f$:<br><br><img class=\"grafic\" src=\"assets/grafics/g-2e2196e71e21.svg\" alt=\"gràfic\" loading=\"lazy\">",
+       "parts": [
+        "Calcula $f(-2)$, $f(0)$, $f(1)$ i $f(3)$.",
+        "Calcula $f^{-1}(-3)$, $f^{-1}(-1)$ i $f^{-1}(2)$.",
+        "Dibuixa la gràfica de $f^{-1}$ en els mateixos eixos que la de $f$."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$f(-2)=-3$,   $f(0)=-1$,   $f(1)=1$   i   $f(3)=2$.",
+        "$f^{-1}(a)$ és el valor de $x$ que té imatge $a$. Per tant:<br><br>  $f^{-1}(-3)=-2$,   $f^{-1}(-1)=0$   i   $f^{-1}(2)=3$.",
+        "Intercanviem les coordenades de cada punt: $(-2,-3)\\to(-3,-2)$, $(0,-1)\\to(-1,0)$, $(1,1)\\to(1,1)$ i $(3,2)\\to(2,3)$. Unim els punts nous: la gràfica de $f^{-1}$ és la simètrica de la de $f$ respecte de la recta $y=x$. <img class=\"grafic\" src=\"assets/grafics/g-62f14d70bc32.svg\" alt=\"gràfic\" loading=\"lazy\">"
+       ]
+      },
+      {
+       "num": 67,
+       "nivell": 2,
+       "enunciat": "Sigui $f(x)=x^2+1$.",
+       "parts": [
+        "Calcula $f(-2)$ i $f(2)$. Pot tenir inversa la funció $f$ definida a tot $\\mathbb{R}$? Explica-ho.",
+        "Si només considerem $x\\geq0$, $f$ sí que té inversa. Calcula-la i indica'n el domini.",
+        "I si només considerem $x\\leq0$? Calcula també la inversa en aquest cas."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$f(-2)=5$ i $f(2)=5$. Dos valors diferents de $x$ tenen la mateixa imatge. Si $f$ tingués inversa, $f^{-1}(5)$ hauria de valer $-2$ i $2$ alhora, i una funció no pot donar dues imatges. Per tant, $f$ definida a tot $\\mathbb{R}$ no té inversa.<br><br>  A la gràfica es veu perquè hi ha rectes horitzontals que la tallen en dos punts.",
+        "Amb $x\\geq0$, cada imatge prové d'una sola $x$. Aïllem: \\[\n  y=x^2+1\\Rightarrow x^2=y-1\\Rightarrow x=\\sqrt{y-1}\\quad(\\text{agafem l'arrel positiva, perquè } x\\geq0).\n  \\] $f^{-1}(x)=\\sqrt{x-1}$,   $D(f^{-1})=[1,+\\infty)$.",
+        "Amb $x\\leq0$, agafem l'arrel negativa: \\[\n  x=-\\sqrt{y-1}.\n  \\] $f^{-1}(x)=-\\sqrt{x-1}$,   $D(f^{-1})=[1,+\\infty)$."
+       ]
+      },
+      {
+       "num": 68,
+       "nivell": 2,
+       "enunciat": "En una botiga, el preu amb IVA d'un producte que val $x$ euros sense IVA és $I(x)=1{,}21x$.",
+       "parts": [
+        "Calcula $I^{-1}$. Què calcula aquesta funció?",
+        "Un producte val $72{,}60$ euros amb IVA. Quant val sense IVA?",
+        "Quant és l'IVA d'aquest producte?"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  y=1{,}21x\\Rightarrow x=\\frac{y}{1{,}21}.\n  \\] $I^{-1}(x)=\\dfrac{x}{1{,}21}$. Donat el preu amb IVA, calcula el preu sense IVA.",
+        "\\[\n  I^{-1}(72{,}6)=\\frac{72{,}6}{1{,}21}=60.\n  \\] Sense IVA val $60$ euros.",
+        "L'IVA és la diferència: $72{,}60-60=12{,}60$ euros."
+       ]
+      },
+      {
+       "num": 69,
+       "nivell": 2,
+       "enunciat": "Un taxi cobra $2{,}50$ euros per baixada de bandera i $1{,}20$ euros per quilòmetre. El preu d'un trajecte de $k$ quilòmetres és $P(k)=2{,}5+1{,}2k$.",
+       "parts": [
+        "Calcula $P^{-1}$ i explica què calcula.",
+        "Un trajecte ha costat $14{,}50$ euros. Quants quilòmetres s'han fet?",
+        "Comprova que $\\left(P\\circ P^{-1}\\right)(14{,}5)=14{,}5$."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  y=2{,}5+1{,}2k\\Rightarrow y-2{,}5=1{,}2k\\Rightarrow k=\\frac{y-2{,}5}{1{,}2}.\n  \\] $P^{-1}(x)=\\dfrac{x-2{,}5}{1{,}2}$. Donat el preu que s'ha pagat, calcula els quilòmetres que s'han fet.",
+        "\\[\n  P^{-1}(14{,}5)=\\frac{14{,}5-2{,}5}{1{,}2}=\\frac{12}{1{,}2}=10.\n  \\] S'han fet $10$ quilòmetres.",
+        "$P^{-1}(14{,}5)=10$ i $P(10)=2{,}5+12=14{,}5$ ✓."
+       ]
+      },
+      {
+       "num": 70,
+       "nivell": 2,
+       "enunciat": "En la composició de funcions, la funció identitat $i(x)=x$ fa el paper d'<strong>element neutre</strong>: $f\\circ i=i\\circ f=f$, igual que el $1$ en la multiplicació. La funció inversa $f^{-1}$ és l'<strong>element simètric</strong> de $f$: $f\\circ f^{-1}=f^{-1}\\circ f=i$, igual que $\\frac{1}{a}$ és el simètric de $a$ en la multiplicació.<br><br>Sigui $f(x)=2x-1$.",
+       "parts": [
+        "Comprova que $f\\circ i=f$ i que $i\\circ f=f$.",
+        "Calcula l'element simètric de $f$ respecte de la composició i comprova que $f\\circ f^{-1}=f^{-1}\\circ f=i$.",
+        "Quin és l'element simètric de $f^{-1}$? I el de $i$?"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$(f\\circ i)(x)=f[i(x)]=f(x)$ ✓.   $(i\\circ f)(x)=i[f(x)]=f(x)$ ✓.",
+        "L'element simètric de $f$ és la seva inversa: \\[\n  y=2x-1\\Rightarrow x=\\frac{y+1}{2}\\Rightarrow f^{-1}(x)=\\frac{x+1}{2}.\n  \\] \\[\n  (f\\circ f^{-1})(x)=2\\cdot\\frac{x+1}{2}-1=x+1-1=x=i(x)~\\checkmark\n  \\] \\[\n  (f^{-1}\\circ f)(x)=\\frac{2x-1+1}{2}=\\frac{2x}{2}=x=i(x)~\\checkmark\n  \\]",
+        "Com que $f^{-1}\\circ f=f\\circ f^{-1}=i$, l'element simètric de $f^{-1}$ és $f$: $\\left(f^{-1}\\right)^{-1}=f$.<br><br>  L'element simètric de $i$ és la mateixa $i$, perquè $i\\circ i=i$ (igual que $\\frac{1}{1}=1$)."
+       ]
+      },
+      {
+       "num": 71,
+       "nivell": 3,
+       "enunciat": "Siguin $f(x)=3x$ i $g(x)=x-2$.",
+       "parts": [
+        "Calcula $f^{-1}$ i $g^{-1}$.",
+        "Calcula $f\\circ g$ i la seva inversa $(f\\circ g)^{-1}$.",
+        "Calcula $g^{-1}\\circ f^{-1}$ i $f^{-1}\\circ g^{-1}$. Quina de les dues coincideix amb $(f\\circ g)^{-1}$? Explica per què."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$f^{-1}(x)=\\dfrac{x}{3}$   i   $g^{-1}(x)=x+2$.",
+        "$(f\\circ g)(x)=f(x-2)=3(x-2)=3x-6$. \\[\n  y=3x-6\\Rightarrow x=\\frac{y+6}{3}\\Rightarrow (f\\circ g)^{-1}(x)=\\frac{x+6}{3}=\\frac{x}{3}+2.\n  \\]",
+        "\\[\n  (g^{-1}\\circ f^{-1})(x)=g^{-1}\\!\\left(\\frac{x}{3}\\right)=\\frac{x}{3}+2.\n  \\] \\[\n  (f^{-1}\\circ g^{-1})(x)=f^{-1}(x+2)=\\frac{x+2}{3}.\n  \\] La que coincideix és $g^{-1}\\circ f^{-1}$: $(f\\circ g)^{-1}=g^{-1}\\circ f^{-1}$.<br><br>  $f\\circ g$ primer aplica $g$ (resta $2$) i després $f$ (multiplica per $3$). Per desfer-ho, cal desfer els passos en l'ordre contrari: primer desfer $f$ (dividir per $3$) i després desfer $g$ (sumar $2$). És com posar-se els mitjons i les sabates: per treure-te'ls, primer et treus les sabates."
+       ]
+      },
+      {
+       "num": 72,
+       "nivell": 3,
+       "enunciat": "Siguin $f(x)=2x+3$ i $g(x)=x^2-1$. Igual que resolem $3x=6$ multiplicant per l'element simètric del $3$, podem resoldre equacions amb composicions fent servir la inversa.",
+       "parts": [
+        "Troba la funció $h$ que compleix $f\\circ h=g$.",
+        "Troba la funció $k$ que compleix $k\\circ f=g$.",
+        "Comprova els dos resultats."
+       ],
+       "solucio": "Primer calculem la inversa de $f$: \\[\ny=2x+3\\Rightarrow x=\\frac{y-3}{2}\\Rightarrow f^{-1}(x)=\\frac{x-3}{2}.\n\\] Com que la composició no és commutativa, cal compondre amb $f^{-1}$ pel mateix costat on hi ha la $f$.",
+       "solucioParts": [
+        "$f$ està a l'esquerra, així que componem amb $f^{-1}$ per l'esquerra: \\[\n  f\\circ h=g\\Rightarrow f^{-1}\\circ f\\circ h=f^{-1}\\circ g\\Rightarrow i\\circ h=f^{-1}\\circ g\\Rightarrow h=f^{-1}\\circ g.\n  \\] \\[\n  h(x)=f^{-1}\\left(x^2-1\\right)=\\frac{x^2-1-3}{2}=\\frac{x^2-4}{2}.\n  \\]",
+        "$f$ està a la dreta, així que componem amb $f^{-1}$ per la dreta: \\[\n  k\\circ f=g\\Rightarrow k\\circ f\\circ f^{-1}=g\\circ f^{-1}\\Rightarrow k\\circ i=g\\circ f^{-1}\\Rightarrow k=g\\circ f^{-1}.\n  \\] \\[\n  k(x)=g\\!\\left(\\frac{x-3}{2}\\right)=\\left(\\frac{x-3}{2}\\right)^2-1=\\frac{x^2-6x+9}{4}-1=\\frac{x^2-6x+5}{4}.\n  \\]",
+        "\\[\n  (f\\circ h)(x)=2\\cdot\\frac{x^2-4}{2}+3=x^2-4+3=x^2-1=g(x)~\\checkmark\n  \\] \\[\n  (k\\circ f)(x)=\\frac{(2x+3)^2-6(2x+3)+5}{4}=\\frac{4x^2+12x+9-12x-18+5}{4}=\\frac{4x^2-4}{4}=x^2-1=g(x)~\\checkmark\n  \\]"
+       ]
+      },
+      {
+       "num": 73,
+       "nivell": 3,
+       "enunciat": "Calcula la funció inversa de la funció definida a trossos \\[\nf(x)=\\begin{cases} \\dfrac{x+4}{2} &amp; \\text{si } x\\leq0 \\\\[4pt] 3x+2 &amp; \\text{si } x&gt;0 \\end{cases}\n\\]",
+       "parts": [],
+       "solucio": "Cal invertir l'expressió de cada interval i veure quins valors de $y$ dona, perquè seran els intervals de la inversa. <ul> <li><strong>Interval $x\\leq0$:</strong> aleshores $y=\\dfrac{x+4}{2}\\leq\\dfrac{4}{2}=2$. Aïllant: \\[\n  y=\\frac{x+4}{2}\\Rightarrow x=2y-4,\\quad \\text{per a } y\\leq2.\n  \\] <li><strong>Interval $x&gt;0$:</strong> aleshores $y=3x+2&gt;2$. Aïllant: \\[\n  y=3x+2\\Rightarrow x=\\frac{y-2}{3},\\quad \\text{per a } y&gt;2.\n  \\] </ul> Els dos intervals donen valors de $y$ diferents ($y\\leq2$ i $y&gt;2$), així que $f$ té inversa: \\[\nf^{-1}(x)=\\begin{cases} 2x-4 &amp; \\text{si } x\\leq2 \\\\[4pt] \\dfrac{x-2}{3} &amp; \\text{si } x&gt;2 \\end{cases}\n\\] Comprovació amb un punt de cada interval: $f(-2)=1$ i $f^{-1}(1)=-2$ ✓;   $f(1)=5$ i $f^{-1}(5)=1$ ✓.",
+       "solucioParts": []
+      },
+      {
+       "num": 74,
+       "nivell": 3,
+       "enunciat": "Considera la funció $f(x) = \\dfrac{ax+b}{cx+d}$, amb $c\\neq0$ i $ad-bc\\neq0$.",
+       "parts": [
+        "Calcula $f^{-1}(x)$ en funció de $a$, $b$, $c$ i $d$.",
+        "Quina condició han de complir $a$, $b$, $c$ i $d$ perquè $f$ sigui la seva pròpia inversa ($f=f^{-1}$)?",
+        "Dona un exemple d'una funció que sigui la seva pròpia inversa i comprova-ho."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$y(cx+d)=ax+b\\Rightarrow cxy+dy=ax+b\\Rightarrow x(cy-a)=b-dy\\Rightarrow x=\\frac{-dy+b}{cy-a}$. Per tant $f^{-1}(x)=\\dfrac{-dx+b}{cx-a}$.",
+        "Cal que $\\dfrac{ax+b}{cx+d}=\\dfrac{-dx+b}{cx-a}$ per a tot $x$. Multiplicant en creu: \\[\n  (ax+b)(cx-a)=(-dx+b)(cx+d)\\Rightarrow acx^2+(bc-a^2)x-ab=-cdx^2+(bc-d^2)x+bd.\n  \\] Igualant els coeficients:<br> $x^2$: $ac=-cd\\Rightarrow c(a+d)=0$, i com que $c\\neq0$, $a+d=0$. <br> $x$: $bc-a^2=bc-d^2\\Rightarrow a^2=d^2$, que es compleix si $d=-a$. <br> Terme independent: $-ab=bd\\Rightarrow b(a+d)=0$, que també es compleix. <br> La condició és $a+d=0$, és a dir, $d=-a$.",
+        "Per exemple, $f(x)=\\dfrac{2x+3}{x-2}$ ($a=2$, $d=-2$, i $ad-bc=-4-3=-7\\neq0$). Amb la fórmula de l'apartat a): $f^{-1}(x)=\\dfrac{2x+3}{x-2}=f(x)$ ✓."
+       ]
+      }
+     ]
+    },
+    {
+     "titol": "Exercicis variats",
+     "exercicis": [
+      {
+       "num": 75,
+       "nivell": 1,
+       "enunciat": "Calcula el domini i els punts de tall amb els eixos de les funcions:",
+       "parts": [
+        "$f(x) = x^2-5x+4$",
+        "$g(x) = \\dfrac{2x-6}{x+1}$",
+        "$h(x) = \\sqrt{x+9}-2$",
+        "$p(x) = \\dfrac{x^2-9}{x^2+9}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$D(f)=\\mathbb{R}$. $OY$: $f(0)=4$, punt $(0,4)$. $OX$: $(x-1)(x-4)=0$, punts $(1,0)$ i $(4,0)$.",
+        "$D(g)=\\mathbb{R}\\setminus\\{-1\\}$. $OY$: $g(0)=-6$, punt $(0,-6)$. $OX$: $2x-6=0\\Rightarrow x=3$, punt $(3,0)$.",
+        "$D(h)=[-9,+\\infty)$. $OY$: $h(0)=3-2=1$, punt $(0,1)$. $OX$: $\\sqrt{x+9}=2\\Rightarrow x=-5$, punt $(-5,0)$.",
+        "$D(p)=\\mathbb{R}$ ($x^2+9&gt;0$ sempre). $OY$: $p(0)=-1$, punt $(0,-1)$. $OX$: $x^2-9=0\\Rightarrow x=\\pm3$, punts $(-3,0)$ i $(3,0)$."
+       ]
+      },
+      {
+       "num": 76,
+       "nivell": 2,
+       "enunciat": "Sigui $f(x)=\\dfrac{x^2-4}{x^2-2x-3}$.",
+       "parts": [
+        "Calcula el domini de $f$.",
+        "Calcula els punts de tall amb els eixos.",
+        "Calcula $f(1)$ i les antiimatges de $1$."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$x^2-2x-3=(x-3)(x+1)=0\\Rightarrow x=3,\\,-1$. $D(f)=\\mathbb{R}\\setminus\\{-1,3\\}$.",
+        "$OY$: $f(0)=\\frac{-4}{-3}=\\frac{4}{3}$, punt $\\left(0,\\frac{4}{3}\\right)$. $OX$: $x^2-4=0\\Rightarrow x=\\pm2$, tots dos del domini. Punts $(-2,0)$ i $(2,0)$.",
+        "$f(1)=\\frac{-3}{-4}=\\frac{3}{4}$. Antiimatges de $1$: $\\frac{x^2-4}{x^2-2x-3}=1\\Rightarrow x^2-4=x^2-2x-3\\Rightarrow 2x=1\\Rightarrow x=\\frac{1}{2}$, que és del domini. L'única antiimatge de $1$ és $x=\\frac{1}{2}$."
+       ]
+      },
+      {
+       "num": 77,
+       "nivell": 2,
+       "enunciat": "Un aparcament cobra segons el temps $t$ (en hores) que hi deixes el cotxe, fins a un màxim de $24$ hores: \\[\nP(t)=\\begin{cases} 2 &amp; \\text{si } 0&lt; t\\leq1 \\\\ 1{,}5t+0{,}5 &amp; \\text{si } 1&lt; t\\leq6 \\\\ 9{,}5 &amp; \\text{si } 6&lt; t\\leq24 \\end{cases}\n\\] on $P(t)$ és el preu en euros.",
+       "parts": [
+        "Quin és el domini de $P$?",
+        "Quant costa deixar-hi el cotxe $30$ minuts? I $3$ hores? I $10$ hores?",
+        "Si has pagat $6{,}50$ euros, quant de temps hi has tingut el cotxe?",
+        "Quin és el preu màxim que es pot pagar?"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$D(P)=(0,24]$.",
+        "$30$ minuts són $t=\\frac{1}{2}$, de l'interval $0&lt; t\\leq1$: $P\\!\\left(\\frac{1}{2}\\right)=2$. $P(3)=1{,}5\\cdot3+0{,}5=5$. $P(10)=9{,}5$. Costa $2$ euros, $5$ euros i $9{,}50$ euros, respectivament.",
+        "$6{,}5$ no és cap dels preus fixos, per tant és de l'interval $1&lt; t\\leq6$: $1{,}5t+0{,}5=6{,}5\\Rightarrow t=4$, que és de $(1,6]$ ✓. Hi has tingut el cotxe $4$ hores.",
+        "A l'interval $1&lt; t\\leq6$ el preu creix fins a $P(6)=9{,}5$, i a partir d'aquí és fix. El preu màxim és de $9{,}50$ euros."
+       ]
+      },
+      {
+       "num": 78,
+       "nivell": 2,
+       "enunciat": "Per passar una temperatura de graus Celsius ($C$) a graus Fahrenheit es fa servir la funció $F(C)=\\dfrac{9}{5}C+32$.",
+       "parts": [
+        "Quants graus Fahrenheit són $25\\,^\\circ$C?",
+        "Calcula la funció inversa, que passa de graus Fahrenheit a graus Celsius.",
+        "Una persona té $98{,}6\\,^\\circ$F de temperatura. Té febre? (Es considera febre a partir de $38\\,^\\circ$C.)",
+        "Hi ha alguna temperatura que tingui el mateix valor en les dues escales?"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$F(25)=\\frac{9}{5}\\cdot25+32=45+32=77$. Són $77\\,^\\circ$F.",
+        "$F=\\frac{9}{5}C+32\\Rightarrow F-32=\\frac{9}{5}C\\Rightarrow C=\\frac{5}{9}(F-32)$. La inversa és $C(F)=\\frac{5}{9}(F-32)$.",
+        "$C(98{,}6)=\\frac{5}{9}\\cdot66{,}6=37$. Té $37\\,^\\circ$C: no té febre.",
+        "$\\frac{9}{5}C+32=C\\Rightarrow\\frac{4}{5}C=-32\\Rightarrow C=-40$. A $-40$ graus les dues escales donen el mateix valor: $-40\\,^\\circ\\text{C}=-40\\,^\\circ\\text{F}$."
+       ]
+      },
+      {
+       "num": 79,
+       "nivell": 2,
+       "enunciat": "Considera les funcions $f(x)=\\dfrac{x-2}{x^2-1}$ i $g(x)=\\sqrt{x+2}$.",
+       "parts": [
+        "Troba el domini de $f$ i de $g$.",
+        "Troba els punts de tall de $f$ i de $g$ amb els eixos.",
+        "Troba el domini i els punts de tall de $(f\\cdot g)(x)$ i de $\\left(\\dfrac{f}{g}\\right)(x)$.",
+        "Troba el domini i els punts de tall de $h(x)=\\begin{cases} f(x) &amp; \\text{si } x\\leq0 \\\\ g(x) &amp; \\text{si } x&gt;0 \\end{cases}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$x^2-1=0\\Rightarrow x=\\pm1$: $D(f)=\\mathbb{R}\\setminus\\{-1,1\\}$. $x+2\\geq0$: $D(g)=[-2,+\\infty)$.",
+        "$f$: $OY$: $f(0)=\\frac{-2}{-1}=2$, punt $(0,2)$; $OX$: $x=2$, punt $(2,0)$. $g$: $OY$: $g(0)=\\sqrt{2}$, punt $\\left(0,\\sqrt{2}\\right)$; $OX$: $x=-2$, punt $(-2,0)$.",
+        "$(f\\cdot g)(x)=\\dfrac{(x-2)\\sqrt{x+2}}{x^2-1}$. Ha d'existir $f$ i $g$ alhora: $D(f\\cdot g)=[-2,-1)\\cup(-1,1)\\cup(1,+\\infty)$. $OY$: $f(0)\\cdot g(0)=2\\sqrt{2}$, punt $\\left(0,2\\sqrt{2}\\right)$. $OX$: s'anul·la si $f$ o $g$ s'anul·len: punts $(-2,0)$ i $(2,0)$.<br><br>  $\\left(\\dfrac{f}{g}\\right)(x)=\\dfrac{x-2}{(x^2-1)\\sqrt{x+2}}$. A més, cal $g(x)\\neq0$, és a dir, $x\\neq-2$: $D\\!\\left(\\frac{f}{g}\\right)=(-2,-1)\\cup(-1,1)\\cup(1,+\\infty)$. $OY$: $\\frac{f(0)}{g(0)}=\\frac{2}{\\sqrt{2}}=\\sqrt{2}$, punt $\\left(0,\\sqrt{2}\\right)$. $OX$: només on s'anul·la $f$: punt $(2,0)$.",
+        "Interval $x\\leq0$: cal $x\\neq\\pm1$; queda $(-\\infty,-1)\\cup(-1,0]$. Interval $x&gt;0$: cal $x\\geq-2$, que es compleix sempre; queda $(0,+\\infty)$. $D(h)=\\mathbb{R}\\setminus\\{-1\\}$. $OY$: $0\\leq0$, $h(0)=f(0)=2$, punt $(0,2)$. $OX$: interval $x\\leq0$: $f(x)=0\\Rightarrow x=2$, però $2$ no és d'aquest interval. Interval $x&gt;0$: $g(x)=0\\Rightarrow x=-2$, però $-2$ no és d'aquest interval. $h$ no talla l'eix $OX$."
+       ]
+      },
+      {
+       "num": 80,
+       "nivell": 2,
+       "enunciat": "Considera la funció polinòmica $f(x)=x^3+x^2-6x$.",
+       "parts": [
+        "Troba els punts de tall de $f$ amb els eixos.",
+        "Troba el domini i els punts de tall amb els eixos de $g(x)=\\dfrac{1}{f(x)}$.",
+        "Troba el domini i els punts de tall amb els eixos de $h(x)=\\sqrt{f(x)}$."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$f(x)=x(x^2+x-6)=x(x+3)(x-2)$. $OY$: $f(0)=0$, punt $(0,0)$. $OX$: punts $(-3,0)$, $(0,0)$ i $(2,0)$.",
+        "$D(g)=\\mathbb{R}\\setminus\\{-3,0,2\\}$. $OY$: $0\\notin D(g)$, no talla $OY$. $OX$: el numerador és $1$, que no s'anul·la mai, així que no talla $OX$.",
+        "Cal $x(x+3)(x-2)\\geq0$. Taula de signes amb els punts $-3$, $0$ i $2$: $-$ a $(-\\infty,-3)$, $+$ a $(-3,0)$, $-$ a $(0,2)$, $+$ a $(2,+\\infty)$. $D(h)=[-3,0]\\cup[2,+\\infty)$. $OY$: $h(0)=\\sqrt{0}=0$, punt $(0,0)$. $OX$: on $f(x)=0$, punts $(-3,0)$, $(0,0)$ i $(2,0)$."
+       ]
+      },
+      {
+       "num": 81,
+       "nivell": 3,
+       "enunciat": "Donades $f(x)=\\sqrt{x}$ i $g(x)=\\dfrac{x-1}{x+2}$:",
+       "parts": [
+        "Calcula $(f\\circ g)(x)$ i el seu domini.",
+        "Calcula $(g\\circ f)(x)$ i el seu domini.",
+        "Resol l'equació $(g\\circ f)(x)=0$.",
+        "Calcula $g^{-1}(x)$ i comprova que $(g\\circ g^{-1})(x)=x$."
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$(f\\circ g)(x)=f\\!\\left[\\frac{x-1}{x+2}\\right]=\\sqrt{\\dfrac{x-1}{x+2}}$. Cal que $\\frac{x-1}{x+2}\\geq0$ i $x\\neq-2$. Taula de signes amb els punts $-2$ i $1$: a $(-\\infty,-2)$ és $\\frac{-}{-}&gt;0$; a $(-2,1)$ és $\\frac{-}{+}&lt;0$; a $(1,+\\infty)$ és $\\frac{+}{+}&gt;0$. A $x=1$ el radicand val $0$, que sí que hi entra. $D(f\\circ g)=(-\\infty,-2)\\cup[1,+\\infty)$.",
+        "$(g\\circ f)(x)=g\\!\\left[\\sqrt{x}\\right]=\\dfrac{\\sqrt{x}-1}{\\sqrt{x}+2}$. L'arrel demana $x\\geq0$, i el denominador $\\sqrt{x}+2\\geq2$ no s'anul·la mai. $D(g\\circ f)=[0,+\\infty)$.",
+        "$\\dfrac{\\sqrt{x}-1}{\\sqrt{x}+2}=0\\Rightarrow\\sqrt{x}-1=0\\Rightarrow\\sqrt{x}=1\\Rightarrow x=1$, que és del domini. La solució és $x=1$.",
+        "$y=\\frac{x-1}{x+2}\\Rightarrow y(x+2)=x-1\\Rightarrow xy+2y=x-1\\Rightarrow x(y-1)=-2y-1\\Rightarrow x=\\frac{2y+1}{1-y}$. Per tant $g^{-1}(x)=\\dfrac{2x+1}{1-x}$.<br><br>  Comprovació: \\[\n  (g\\circ g^{-1})(x)=\\dfrac{\\frac{2x+1}{1-x}-1}{\\frac{2x+1}{1-x}+2}=\\dfrac{\\frac{2x+1-1+x}{1-x}}{\\frac{2x+1+2-2x}{1-x}}=\\dfrac{3x}{3}=x~\\checkmark\n  \\]"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "num": 3,
+   "nom": "Límits i continuïtat de funcions",
+   "carpeta": "3 Límits i continuïtat de funcions",
+   "seccions": [
+    {
+     "titol": "Límit d'una funció a l'infinit",
+     "exercicis": [
+      {
+       "num": 1,
+       "nivell": 1,
+       "enunciat": "Calcula $\\lim\\limits_{x\\to+\\infty}$ i $\\lim\\limits_{x\\to-\\infty}$ de les funcions polinòmiques:",
+       "parts": [
+        "$f(x) = 3x^4 - 2x + 1$",
+        "$g(x) = -2x^3 + 5x^2$",
+        "$h(x) = x^5 - 10x^3 + x$",
+        "$p(x) = -x^6 + 4x^2 - 1$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}(3x^4-2x+1) &amp;= \\lim_{x\\to+\\infty}3x^4 = +\\infty\\\\\n  \\lim_{x\\to-\\infty}(3x^4-2x+1) &amp;= \\lim_{x\\to-\\infty}3x^4 = +\\infty \\quad\\text{(grau parell)}\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}(-2x^3+5x^2) &amp;= \\lim_{x\\to+\\infty}(-2x^3) = -\\infty\\\\\n  \\lim_{x\\to-\\infty}(-2x^3+5x^2) &amp;= \\lim_{x\\to-\\infty}(-2x^3) = +\\infty \\quad\\text{(grau senar: $x^3$ és negatiu)}\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}(x^5-10x^3+x) &amp;= \\lim_{x\\to+\\infty}x^5 = +\\infty\\\\\n  \\lim_{x\\to-\\infty}(x^5-10x^3+x) &amp;= \\lim_{x\\to-\\infty}x^5 = -\\infty \\quad\\text{(grau senar)}\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}(-x^6+4x^2-1) &amp;= \\lim_{x\\to+\\infty}(-x^6) = -\\infty\\\\\n  \\lim_{x\\to-\\infty}(-x^6+4x^2-1) &amp;= \\lim_{x\\to-\\infty}(-x^6) = -\\infty \\quad\\text{(grau parell)}\n  \\end{aligned}\n  \\]"
+       ]
+      },
+      {
+       "num": 2,
+       "nivell": 1,
+       "enunciat": "Calcula $\\lim\\limits_{x\\to+\\infty}$ i $\\lim\\limits_{x\\to-\\infty}$ de les funcions racionals:",
+       "parts": [
+        "$f(x) = \\dfrac{3x^2+1}{x^2-4}$",
+        "$g(x) = \\dfrac{5x-1}{2x+3}$",
+        "$h(x) = \\dfrac{x^3+2x}{x^2-1}$",
+        "$p(x) = \\dfrac{4x+1}{x^3-x}$",
+        "$r(x) = \\dfrac{2x^2-3}{1-x}$",
+        "$q(x) = \\dfrac{7}{x^2+1}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{3x^2+1}{x^2-4} = \\lim_{x\\to\\pm\\infty}\\frac{3x^2}{x^2} = 3$",
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{5x-1}{2x+3} = \\lim_{x\\to\\pm\\infty}\\frac{5x}{2x} = \\frac{5}{2}$",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{x^3+2x}{x^2-1} &amp;= \\lim_{x\\to+\\infty}\\frac{x^3}{x^2} = \\lim_{x\\to+\\infty}x = +\\infty\\\\\n  \\lim_{x\\to-\\infty}\\frac{x^3+2x}{x^2-1} &amp;= \\lim_{x\\to-\\infty}\\frac{x^3}{x^2} = \\lim_{x\\to-\\infty}x = -\\infty\n  \\end{aligned}\n  \\]",
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{4x+1}{x^3-x} = \\lim_{x\\to\\pm\\infty}\\frac{4x}{x^3} = \\lim_{x\\to\\pm\\infty}\\frac{4}{x^2} = 0$",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{2x^2-3}{1-x} &amp;= \\lim_{x\\to+\\infty}\\frac{2x^2}{-x} = \\lim_{x\\to+\\infty}(-2x) = -\\infty\\\\\n  \\lim_{x\\to-\\infty}\\frac{2x^2-3}{1-x} &amp;= \\lim_{x\\to-\\infty}\\frac{2x^2}{-x} = \\lim_{x\\to-\\infty}(-2x) = +\\infty\n  \\end{aligned}\n  \\]",
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{7}{x^2+1} = \\frac{7}{+\\infty} = 0$"
+       ]
+      },
+      {
+       "num": 3,
+       "nivell": 2,
+       "enunciat": "Calcula $\\lim\\limits_{x\\to+\\infty}$ i $\\lim\\limits_{x\\to-\\infty}$ de les funcions:",
+       "parts": [
+        "$f(x) = \\sqrt{4x^2+3x+1}$",
+        "$g(x) = \\dfrac{\\sqrt{9x^2+x}}{2x+1}$",
+        "$h(x) = \\dfrac{x^2}{\\sqrt{x^4+1}}$",
+        "$p(x) = \\dfrac{5x-2}{\\sqrt{x^2+3}}$"
+       ],
+       "solucio": "Recorda: quan $x\\to-\\infty$, $\\sqrt{x^2}=|x|=-x$.",
+       "solucioParts": [
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\sqrt{4x^2+3x+1} = \\lim_{x\\to\\pm\\infty}\\sqrt{4x^2} = +\\infty$",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{\\sqrt{9x^2+x}}{2x+1} &amp;= \\lim_{x\\to+\\infty}\\frac{\\sqrt{9x^2}}{2x} = \\lim_{x\\to+\\infty}\\frac{3x}{2x} = \\frac{3}{2}\\\\\n  \\lim_{x\\to-\\infty}\\frac{\\sqrt{9x^2+x}}{2x+1} &amp;= \\lim_{x\\to-\\infty}\\frac{\\sqrt{9x^2}}{2x} = \\lim_{x\\to-\\infty}\\frac{-3x}{2x} = -\\frac{3}{2}\n  \\end{aligned}\n  \\]",
+        "Els dos límits són iguals: $\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{x^2}{\\sqrt{x^4+1}} = \\lim_{x\\to\\pm\\infty}\\frac{x^2}{\\sqrt{x^4}} = \\lim_{x\\to\\pm\\infty}\\frac{x^2}{x^2} = 1$",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{5x-2}{\\sqrt{x^2+3}} &amp;= \\lim_{x\\to+\\infty}\\frac{5x}{\\sqrt{x^2}} = \\lim_{x\\to+\\infty}\\frac{5x}{x} = 5\\\\\n  \\lim_{x\\to-\\infty}\\frac{5x-2}{\\sqrt{x^2+3}} &amp;= \\lim_{x\\to-\\infty}\\frac{5x}{\\sqrt{x^2}} = \\lim_{x\\to-\\infty}\\frac{5x}{-x} = -5\n  \\end{aligned}\n  \\]"
+       ]
+      },
+      {
+       "num": 4,
+       "nivell": 2,
+       "enunciat": "Calcula:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+1} - x\\right)$",
+        "$\\displaystyle\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+6x} - x\\right)$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+1} - x\\right)$",
+        "$\\displaystyle\\lim_{x\\to+\\infty}\\left(2x - \\sqrt{4x^2-8x}\\right)$",
+        "$\\displaystyle\\lim_{x\\to+\\infty}\\left(\\dfrac{x^2}{x-1} - x\\right)$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{2x^2+1}{x+3} - 2x\\right)$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+1}-x\\right) &amp;= (+\\infty)-(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+1}-x\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{\\left(\\sqrt{x^2+1}-x\\right)\\left(\\sqrt{x^2+1}+x\\right)}{\\sqrt{x^2+1}+x}\n  = \\lim_{x\\to+\\infty}\\frac{x^2+1-x^2}{\\sqrt{x^2+1}+x}\\\\\n  &amp;= \\lim_{x\\to+\\infty}\\frac{1}{\\sqrt{x^2+1}+x} = \\frac{1}{+\\infty} = 0\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+6x}-x\\right) &amp;= (+\\infty)-(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+6x}-x\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{x^2+6x-x^2}{\\sqrt{x^2+6x}+x}\n  = \\lim_{x\\to+\\infty}\\frac{6x}{\\sqrt{x^2+6x}+x}\\\\\n  &amp;= \\lim_{x\\to+\\infty}\\frac{6x}{x+x} = \\lim_{x\\to+\\infty}\\frac{6x}{2x} = 3\n  \\end{aligned}\n  \\]",
+        "No és una indeterminació: quan $x\\to-\\infty$, $-x\\to+\\infty$. \\[\n  \\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+1}-x\\right) = (+\\infty)+(+\\infty) = +\\infty\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\left(2x-\\sqrt{4x^2-8x}\\right) &amp;= (+\\infty)-(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to+\\infty}\\left(2x-\\sqrt{4x^2-8x}\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{4x^2-(4x^2-8x)}{2x+\\sqrt{4x^2-8x}}\n  = \\lim_{x\\to+\\infty}\\frac{8x}{2x+\\sqrt{4x^2-8x}}\\\\\n  &amp;= \\lim_{x\\to+\\infty}\\frac{8x}{2x+2x} = \\lim_{x\\to+\\infty}\\frac{8x}{4x} = 2\n  \\end{aligned}\n  \\]",
+        "Fem la resta de fraccions: \\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\left(\\frac{x^2}{x-1}-x\\right) &amp;= (+\\infty)-(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to+\\infty}\\left(\\frac{x^2}{x-1}-x\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{x^2-x(x-1)}{x-1}\n  = \\lim_{x\\to+\\infty}\\frac{x}{x-1} = \\lim_{x\\to+\\infty}\\frac{x}{x} = 1\n  \\end{aligned}\n  \\]",
+        "Quan $x\\to-\\infty$, $\\frac{2x^2+1}{x+3}\\to-\\infty$ i $-2x\\to+\\infty$: \\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\left(\\frac{2x^2+1}{x+3}-2x\\right) &amp;= (-\\infty)+(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\frac{2x^2+1}{x+3}-2x\\right) &amp;= \\lim_{x\\to-\\infty}\\frac{2x^2+1-2x(x+3)}{x+3}\n  = \\lim_{x\\to-\\infty}\\frac{1-6x}{x+3} = \\lim_{x\\to-\\infty}\\frac{-6x}{x} = -6\n  \\end{aligned}\n  \\]"
+       ]
+      },
+      {
+       "num": 5,
+       "nivell": 1,
+       "enunciat": "Calcula els límits de les potències:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to-\\infty}3^x$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{1}{2}\\right)^x$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{2x+1}{x+3}\\right)^{x}$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{x+1}{3x}\\right)^{x}$"
+       ],
+       "solucio": "Calculem el límit de la base i el límit de l'exponent.",
+       "solucioParts": [
+        "$\\displaystyle\\lim_{x\\to-\\infty}3^x = 3^{-\\infty} = \\frac{1}{3^{+\\infty}} = 0$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\frac{1}{2}\\right)^x = \\left(\\frac{1}{2}\\right)^{-\\infty} = 2^{+\\infty} = +\\infty$",
+        "Base: $\\displaystyle\\lim_{x\\to-\\infty}\\frac{2x+1}{x+3}=2$; exponent: $\\displaystyle\\lim_{x\\to-\\infty}x=-\\infty$. \\[\n  \\lim_{x\\to-\\infty}\\left(\\frac{2x+1}{x+3}\\right)^{x} = 2^{-\\infty} = \\frac{1}{2^{+\\infty}} = 0\n  \\]",
+        "Base: $\\displaystyle\\lim_{x\\to-\\infty}\\frac{x+1}{3x}=\\frac{1}{3}$; exponent: $\\displaystyle\\lim_{x\\to-\\infty}x=-\\infty$. \\[\n  \\lim_{x\\to-\\infty}\\left(\\frac{x+1}{3x}\\right)^{x} = \\left(\\frac{1}{3}\\right)^{-\\infty} = 3^{+\\infty} = +\\infty\n  \\]"
+       ]
+      },
+      {
+       "num": 6,
+       "nivell": 2,
+       "enunciat": "Calcula:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(1+\\dfrac{2}{x}\\right)^{3x}$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{2x-1}{2x+3}\\right)^{x}$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{x^2+1}{x^2-2}\\right)^{x^2}$",
+        "$\\displaystyle\\lim_{x\\to-\\infty}\\left(\\dfrac{3x+2}{3x}\\right)^{\\frac{x}{2}}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\left(1+\\frac{2}{x}\\right)^{3x} &amp;= 1^{-\\infty} = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(1+\\frac{2}{x}\\right)^{3x} &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{x}{2}}\\right)^{3x\\cdot\\frac{x}{2}\\cdot\\frac{2}{x}}\n  = e^{\\lim\\limits_{x\\to-\\infty}3x\\cdot\\frac{2}{x}} = e^{\\lim\\limits_{x\\to-\\infty}\\frac{6x}{x}} = e^{6}\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\left(\\frac{2x-1}{2x+3}\\right)^{x} &amp;= 1^{-\\infty} = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\frac{2x-1}{2x+3}\\right)^{x} &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{2x-1}{2x+3}-1\\right)^{x}\n  = \\lim_{x\\to-\\infty}\\left(1+\\frac{-4}{2x+3}\\right)^{x}\n  = \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{2x+3}{-4}}\\right)^{x}\\\\\n  &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{2x+3}{-4}}\\right)^{x\\cdot\\frac{2x+3}{-4}\\cdot\\frac{-4}{2x+3}}\n  = e^{\\lim\\limits_{x\\to-\\infty}x\\cdot\\frac{-4}{2x+3}} = e^{\\lim\\limits_{x\\to-\\infty}\\frac{-4x}{2x+3}} = e^{-2} = \\frac{1}{e^2}\n  \\end{aligned}\n  \\]",
+        "Compte: quan $x\\to-\\infty$, l'exponent $x^2$ tendeix a $+\\infty$. \\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\left(\\frac{x^2+1}{x^2-2}\\right)^{x^2} &amp;= 1^{+\\infty} = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\frac{x^2+1}{x^2-2}\\right)^{x^2} &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{x^2+1}{x^2-2}-1\\right)^{x^2}\n  = \\lim_{x\\to-\\infty}\\left(1+\\frac{3}{x^2-2}\\right)^{x^2}\n  = \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{x^2-2}{3}}\\right)^{x^2}\\\\\n  &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{x^2-2}{3}}\\right)^{x^2\\cdot\\frac{x^2-2}{3}\\cdot\\frac{3}{x^2-2}}\n  = e^{\\lim\\limits_{x\\to-\\infty}x^2\\cdot\\frac{3}{x^2-2}} = e^{\\lim\\limits_{x\\to-\\infty}\\frac{3x^2}{x^2-2}} = e^{3}\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\left(\\frac{3x+2}{3x}\\right)^{\\frac{x}{2}} &amp;= 1^{-\\infty} = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\frac{3x+2}{3x}\\right)^{\\frac{x}{2}} &amp;= \\lim_{x\\to-\\infty}\\left(1+\\frac{2}{3x}\\right)^{\\frac{x}{2}}\n  = \\lim_{x\\to-\\infty}\\left(1+\\frac{1}{\\frac{3x}{2}}\\right)^{\\frac{x}{2}\\cdot\\frac{3x}{2}\\cdot\\frac{2}{3x}}\\\\\n  &amp;= e^{\\lim\\limits_{x\\to-\\infty}\\frac{x}{2}\\cdot\\frac{2}{3x}} = e^{\\lim\\limits_{x\\to-\\infty}\\frac{2x}{6x}} = e^{1/3} = \\sqrt[3]{e}\n  \\end{aligned}\n  \\]"
+       ]
+      },
+      {
+       "num": 7,
+       "nivell": 2,
+       "enunciat": "Calcula $\\lim\\limits_{x\\to-\\infty}$ i $\\lim\\limits_{x\\to+\\infty}$ de les funcions definides a trossos:",
+       "parts": [
+        "$f(x) = \\begin{cases} x^2-3x &amp; \\text{si } x &lt; 0 \\\\[2pt] \\dfrac{2x+1}{x+4} &amp; \\text{si } x \\geq 0 \\end{cases}$",
+        "$g(x) = \\begin{cases} 2^x &amp; \\text{si } x \\leq 1 \\\\[2pt] \\dfrac{3x^2}{x^2+1} &amp; \\text{si } x &gt; 1 \\end{cases}$",
+        "$h(x) = \\begin{cases} \\sqrt{x^2+1}+x &amp; \\text{si } x &lt; 0 \\\\[2pt] \\dfrac{1-x^3}{x^2+2} &amp; \\text{si } x \\geq 0 \\end{cases}$"
+       ],
+       "solucio": "Quan $x\\to-\\infty$ fem servir l'expressió de l'interval de l'esquerra, i quan $x\\to+\\infty$, la de l'interval de la dreta.",
+       "solucioParts": [
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}f(x) &amp;= \\lim_{x\\to-\\infty}(x^2-3x) = \\lim_{x\\to-\\infty}x^2 = +\\infty\\\\\n  \\lim_{x\\to+\\infty}f(x) &amp;= \\lim_{x\\to+\\infty}\\frac{2x+1}{x+4} = \\lim_{x\\to+\\infty}\\frac{2x}{x} = 2\n  \\end{aligned}\n  \\]",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}g(x) &amp;= \\lim_{x\\to-\\infty}2^x = 2^{-\\infty} = 0\\\\\n  \\lim_{x\\to+\\infty}g(x) &amp;= \\lim_{x\\to+\\infty}\\frac{3x^2}{x^2+1} = \\lim_{x\\to+\\infty}\\frac{3x^2}{x^2} = 3\n  \\end{aligned}\n  \\]",
+        "Per l'esquerra hi ha una indeterminació $\\infty-\\infty$; multipliquem i dividim pel conjugat (quan $x\\to-\\infty$, $\\sqrt{x^2}=-x$): \\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}h(x) &amp;= \\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+1}+x\\right) = (+\\infty)+(-\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+1}+x\\right) &amp;= \\lim_{x\\to-\\infty}\\frac{(x^2+1)-x^2}{\\sqrt{x^2+1}-x}\n  = \\lim_{x\\to-\\infty}\\frac{1}{\\sqrt{x^2+1}-x} = \\frac{1}{+\\infty} = 0\\\\[4pt]\n  \\lim_{x\\to+\\infty}h(x) &amp;= \\lim_{x\\to+\\infty}\\frac{1-x^3}{x^2+2} = \\lim_{x\\to+\\infty}\\frac{-x^3}{x^2} = \\lim_{x\\to+\\infty}(-x) = -\\infty\n  \\end{aligned}\n  \\]"
+       ]
+      },
+      {
+       "num": 8,
+       "nivell": 1,
+       "enunciat": "Troba les asímptotes horitzontals de les funcions:",
+       "parts": [
+        "$f(x) = \\dfrac{3x-1}{x+2}$",
+        "$g(x) = \\dfrac{x^2-4}{x^2+1}$",
+        "$h(x) = \\dfrac{2x+5}{x^2-x+3}$",
+        "$p(x) = \\dfrac{x^3-1}{x^3+1}$",
+        "$r(x) = \\dfrac{x^2+1}{x-3}$",
+        "$q(x) = \\dfrac{1-4x^2}{2x^2+x}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{3x-1}{x+2} = \\lim_{x\\to\\pm\\infty}\\frac{3x}{x} = 3$. Asímptota horitzontal $y=3$.",
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{x^2-4}{x^2+1} = \\lim_{x\\to\\pm\\infty}\\frac{x^2}{x^2} = 1$. Asímptota horitzontal $y=1$.",
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{2x+5}{x^2-x+3} = \\lim_{x\\to\\pm\\infty}\\frac{2x}{x^2} = \\lim_{x\\to\\pm\\infty}\\frac{2}{x} = 0$. Asímptota horitzontal $y=0$.",
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{x^3-1}{x^3+1} = \\lim_{x\\to\\pm\\infty}\\frac{x^3}{x^3} = 1$. Asímptota horitzontal $y=1$.",
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{x^2+1}{x-3} = \\lim_{x\\to\\pm\\infty}\\frac{x^2}{x} = \\lim_{x\\to\\pm\\infty}x = \\pm\\infty$. No té asímptota horitzontal.",
+        "$\\displaystyle\\lim_{x\\to\\pm\\infty}\\frac{1-4x^2}{2x^2+x} = \\lim_{x\\to\\pm\\infty}\\frac{-4x^2}{2x^2} = -2$. Asímptota horitzontal $y=-2$."
+       ]
+      },
+      {
+       "num": 9,
+       "nivell": 2,
+       "enunciat": "Troba les asímptotes horitzontals de les funcions. Estudia per separat $x\\to-\\infty$ i $x\\to+\\infty$:",
+       "parts": [
+        "$f(x) = \\dfrac{\\sqrt{4x^2+1}}{x+3}$",
+        "$g(x) = \\dfrac{1-x}{\\sqrt{x^2+3}}$",
+        "$h(x) = \\dfrac{5\\cdot 2^x}{2^x+3}$",
+        "$p(x) = \\left(\\dfrac{x+2}{x}\\right)^{x}$",
+        "$r(x) = x-\\sqrt{x^2+4x}$",
+        "$q(x) = x^3-2x$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "Quan $x\\to-\\infty$, $\\sqrt{x^2}=-x$: \\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{\\sqrt{4x^2+1}}{x+3} &amp;= \\lim_{x\\to+\\infty}\\frac{2x}{x} = 2\\\\\n  \\lim_{x\\to-\\infty}\\frac{\\sqrt{4x^2+1}}{x+3} &amp;= \\lim_{x\\to-\\infty}\\frac{-2x}{x} = -2\n  \\end{aligned}\n  \\] Té dues asímptotes horitzontals: $y=2$ (cap a $+\\infty$) i $y=-2$ (cap a $-\\infty$).",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\frac{1-x}{\\sqrt{x^2+3}} &amp;= \\lim_{x\\to+\\infty}\\frac{-x}{x} = -1\\\\\n  \\lim_{x\\to-\\infty}\\frac{1-x}{\\sqrt{x^2+3}} &amp;= \\lim_{x\\to-\\infty}\\frac{-x}{-x} = 1\n  \\end{aligned}\n  \\] Té dues asímptotes horitzontals: $y=-1$ (cap a $+\\infty$) i $y=1$ (cap a $-\\infty$).",
+        "Quan $x\\to-\\infty$, $2^x\\to0$. Quan $x\\to+\\infty$, dividim numerador i denominador per $2^x$: \\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}\\frac{5\\cdot2^x}{2^x+3} &amp;= \\frac{0}{0+3} = 0\\\\\n  \\lim_{x\\to+\\infty}\\frac{5\\cdot2^x}{2^x+3} &amp;= \\lim_{x\\to+\\infty}\\frac{5}{1+\\frac{3}{2^x}} = \\frac{5}{1+0} = 5\n  \\end{aligned}\n  \\] Té dues asímptotes horitzontals: $y=0$ (cap a $-\\infty$) i $y=5$ (cap a $+\\infty$).",
+        "És una indeterminació $1^{\\pm\\infty}$ als dos costats, i el càlcul és el mateix: \\[\n  \\begin{aligned}\n  \\lim_{x\\to\\pm\\infty}\\left(\\frac{x+2}{x}\\right)^{x} &amp;= \\lim_{x\\to\\pm\\infty}\\left(1+\\frac{2}{x}\\right)^{x}\n  = \\lim_{x\\to\\pm\\infty}\\left(1+\\frac{1}{\\frac{x}{2}}\\right)^{x\\cdot\\frac{x}{2}\\cdot\\frac{2}{x}}\n  = e^{\\lim\\limits_{x\\to\\pm\\infty}x\\cdot\\frac{2}{x}} = e^{2}\n  \\end{aligned}\n  \\] Asímptota horitzontal $y=e^2$ (als dos costats).",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to+\\infty}\\left(x-\\sqrt{x^2+4x}\\right) &amp;= (+\\infty)-(+\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to+\\infty}\\left(x-\\sqrt{x^2+4x}\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{x^2-(x^2+4x)}{x+\\sqrt{x^2+4x}}\n  = \\lim_{x\\to+\\infty}\\frac{-4x}{x+x} = -2\\\\[4pt]\n  \\lim_{x\\to-\\infty}\\left(x-\\sqrt{x^2+4x}\\right) &amp;= (-\\infty)-(+\\infty) = -\\infty\n  \\end{aligned}\n  \\] Té una asímptota horitzontal, $y=-2$, només cap a $+\\infty$.",
+        "$\\displaystyle\\lim_{x\\to+\\infty}(x^3-2x)=\\lim_{x\\to+\\infty}x^3=+\\infty$ i $\\displaystyle\\lim_{x\\to-\\infty}(x^3-2x)=\\lim_{x\\to-\\infty}x^3=-\\infty$. No té asímptotes horitzontals (cap polinomi de grau $1$ o més en té)."
+       ]
+      },
+      {
+       "num": 10,
+       "nivell": 2,
+       "enunciat": "Troba les asímptotes horitzontals de les funcions definides a trossos:",
+       "parts": [
+        "$f(x) = \\begin{cases} \\dfrac{2x+1}{x-3} &amp; \\text{si } x \\leq 1 \\\\[2pt] \\dfrac{4x^2}{2x^2+1} &amp; \\text{si } x &gt; 1 \\end{cases}$",
+        "$g(x) = \\begin{cases} x^2+1 &amp; \\text{si } x &lt; 0 \\\\[2pt] \\dfrac{3x}{x+1} &amp; \\text{si } x \\geq 0 \\end{cases}$",
+        "$h(x) = \\begin{cases} \\sqrt{x^2+2x}+x &amp; \\text{si } x &lt; -2 \\\\[2pt] \\dfrac{1-x}{x+5} &amp; \\text{si } x \\geq -2 \\end{cases}$"
+       ],
+       "solucio": "Quan $x\\to-\\infty$ fem servir l'expressió de l'interval de l'esquerra, i quan $x\\to+\\infty$, la de l'interval de la dreta.",
+       "solucioParts": [
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}f(x) &amp;= \\lim_{x\\to-\\infty}\\frac{2x+1}{x-3} = \\lim_{x\\to-\\infty}\\frac{2x}{x} = 2\\\\\n  \\lim_{x\\to+\\infty}f(x) &amp;= \\lim_{x\\to+\\infty}\\frac{4x^2}{2x^2+1} = \\lim_{x\\to+\\infty}\\frac{4x^2}{2x^2} = 2\n  \\end{aligned}\n  \\] Asímptota horitzontal $y=2$ als dos costats.",
+        "\\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}g(x) &amp;= \\lim_{x\\to-\\infty}(x^2+1) = +\\infty\\\\\n  \\lim_{x\\to+\\infty}g(x) &amp;= \\lim_{x\\to+\\infty}\\frac{3x}{x+1} = \\lim_{x\\to+\\infty}\\frac{3x}{x} = 3\n  \\end{aligned}\n  \\] Té una asímptota horitzontal, $y=3$, només cap a $+\\infty$.",
+        "Per l'esquerra hi ha una indeterminació $\\infty-\\infty$ (quan $x\\to-\\infty$, $\\sqrt{x^2}=-x$): \\[\n  \\begin{aligned}\n  \\lim_{x\\to-\\infty}h(x) &amp;= \\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+2x}+x\\right) = (+\\infty)+(-\\infty) = \\text{ind}\\\\\n  \\lim_{x\\to-\\infty}\\left(\\sqrt{x^2+2x}+x\\right) &amp;= \\lim_{x\\to-\\infty}\\frac{(x^2+2x)-x^2}{\\sqrt{x^2+2x}-x}\n  = \\lim_{x\\to-\\infty}\\frac{2x}{-x-x} = \\lim_{x\\to-\\infty}\\frac{2x}{-2x} = -1\\\\[4pt]\n  \\lim_{x\\to+\\infty}h(x) &amp;= \\lim_{x\\to+\\infty}\\frac{1-x}{x+5} = \\lim_{x\\to+\\infty}\\frac{-x}{x} = -1\n  \\end{aligned}\n  \\] Asímptota horitzontal $y=-1$ als dos costats."
+       ]
+      },
+      {
+       "num": 11,
+       "nivell": 3,
+       "enunciat": "Troba $a$ i $b$ perquè la funció \\[\nf(x) = \\begin{cases} \\dfrac{ax+3}{x-1} &amp; \\text{si } x \\leq 0 \\\\[2pt] \\sqrt{x^2+bx}-x &amp; \\text{si } x &gt; 0 \\end{cases}\n\\] tingui l'asímptota horitzontal $y=2$ tant cap a $-\\infty$ com cap a $+\\infty$.",
+       "parts": [],
+       "solucio": "Cap a $-\\infty$: \\[\n\\lim_{x\\to-\\infty}\\frac{ax+3}{x-1} = \\lim_{x\\to-\\infty}\\frac{ax}{x} = a\n\\quad\\Rightarrow\\quad a=2\n\\] Cap a $+\\infty$ (indeterminació $\\infty-\\infty$, si $b&gt;0$): \\[\n\\begin{aligned}\n\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+bx}-x\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{(x^2+bx)-x^2}{\\sqrt{x^2+bx}+x}\n= \\lim_{x\\to+\\infty}\\frac{bx}{x+x} = \\lim_{x\\to+\\infty}\\frac{bx}{2x} = \\frac{b}{2}\n\\end{aligned}\n\\] Ha de ser $\\frac{b}{2}=2\\Rightarrow b=4$. Per tant, $a=2$ i $b=4$.",
+       "solucioParts": []
+      },
+      {
+       "num": 12,
+       "nivell": 3,
+       "enunciat": "Troba $a$ i $b$ perquè la funció \\[\nf(x) = \\begin{cases} \\dfrac{ax+1}{\\sqrt{x^2+1}} &amp; \\text{si } x &lt; 0 \\\\[2pt] \\sqrt{x^2+bx+1}-x &amp; \\text{si } x \\geq 0 \\end{cases}\n\\] tingui l'asímptota horitzontal $y=3$ tant cap a $-\\infty$ com cap a $+\\infty$.",
+       "parts": [],
+       "solucio": "Cap a $-\\infty$ (recorda que, quan $x\\to-\\infty$, $\\sqrt{x^2}=-x$): \\[\n\\lim_{x\\to-\\infty}\\frac{ax+1}{\\sqrt{x^2+1}} = \\lim_{x\\to-\\infty}\\frac{ax}{\\sqrt{x^2}} = \\lim_{x\\to-\\infty}\\frac{ax}{-x} = -a\n\\quad\\Rightarrow\\quad -a=3 \\;\\Rightarrow\\; a=-3\n\\] Cap a $+\\infty$ (indeterminació $\\infty-\\infty$): \\[\n\\begin{aligned}\n\\lim_{x\\to+\\infty}\\left(\\sqrt{x^2+bx+1}-x\\right) &amp;= \\lim_{x\\to+\\infty}\\frac{(x^2+bx+1)-x^2}{\\sqrt{x^2+bx+1}+x}\n= \\lim_{x\\to+\\infty}\\frac{bx+1}{\\sqrt{x^2+bx+1}+x}\\\\\n&amp;= \\lim_{x\\to+\\infty}\\frac{bx}{x+x} = \\lim_{x\\to+\\infty}\\frac{bx}{2x} = \\frac{b}{2}\n\\end{aligned}\n\\] Ha de ser $\\frac{b}{2}=3\\Rightarrow b=6$. Per tant, $a=-3$ i $b=6$.",
+       "solucioParts": []
+      }
+     ]
+    },
+    {
+     "titol": "Límit d'una funció en un punt",
+     "exercicis": [
+      {
+       "num": 13,
+       "nivell": 1,
+       "enunciat": "Calcula els límits laterals i el límit en el punt:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to 3}(x^2-2x+1)$",
+        "$\\displaystyle\\lim_{x\\to-2}(x^3+3x)$",
+        "$\\displaystyle\\lim_{x\\to 1}\\dfrac{x+3}{x^2+2}$",
+        "$\\displaystyle\\lim_{x\\to 0}\\dfrac{x^2+1}{x-1}$",
+        "$\\displaystyle\\lim_{x\\to 2}\\sqrt{3x+1}$",
+        "$\\displaystyle\\lim_{x\\to-1}(x^4-x^2+2)$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  \\lim_{x\\to 3^-}(x^2-2x+1) = 9-6+1 = 4\n  \\qquad\n  \\lim_{x\\to 3^+}(x^2-2x+1) = 9-6+1 = 4\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to 3}(x^2-2x+1) = 4$.",
+        "\\[\n  \\lim_{x\\to -2^-}(x^3+3x) = -8-6 = -14\n  \\qquad\n  \\lim_{x\\to -2^+}(x^3+3x) = -8-6 = -14\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to -2}(x^3+3x) = -14$.",
+        "\\[\n  \\lim_{x\\to 1^-}\\frac{x+3}{x^2+2} = \\frac{4}{3}\n  \\qquad\n  \\lim_{x\\to 1^+}\\frac{x+3}{x^2+2} = \\frac{4}{3}\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to 1}\\frac{x+3}{x^2+2} = \\frac{4}{3}$.",
+        "\\[\n  \\lim_{x\\to 0^-}\\frac{x^2+1}{x-1} = \\frac{1}{-1} = -1\n  \\qquad\n  \\lim_{x\\to 0^+}\\frac{x^2+1}{x-1} = \\frac{1}{-1} = -1\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to 0}\\frac{x^2+1}{x-1} = -1$.",
+        "\\[\n  \\lim_{x\\to 2^-}\\sqrt{3x+1} = \\sqrt{7}\n  \\qquad\n  \\lim_{x\\to 2^+}\\sqrt{3x+1} = \\sqrt{7}\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to 2}\\sqrt{3x+1} = \\sqrt{7}$.",
+        "\\[\n  \\lim_{x\\to -1^-}(x^4-x^2+2) = 1-1+2 = 2\n  \\qquad\n  \\lim_{x\\to -1^+}(x^4-x^2+2) = 1-1+2 = 2\n  \\] Els laterals coincideixen: $\\lim\\limits_{x\\to -1}(x^4-x^2+2) = 2$."
+       ]
+      },
+      {
+       "num": 14,
+       "nivell": 1,
+       "enunciat": "Calcula els límits laterals i determina si el límit en el punt existeix:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to 2}\\dfrac{1}{x-2}$",
+        "$\\displaystyle\\lim_{x\\to-1}\\dfrac{3}{(x+1)^2}$",
+        "$\\displaystyle\\lim_{x\\to 0}\\dfrac{x}{|x|}$",
+        "$\\displaystyle\\lim_{x\\to 3}\\dfrac{-5}{(x-3)^2}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "\\[\n  \\lim_{x\\to 2^-}\\frac{1}{x-2} = \\frac{1}{0^-} = -\\infty\n  \\qquad\n  \\lim_{x\\to 2^+}\\frac{1}{x-2} = \\frac{1}{0^+} = +\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to 2}\\dfrac{1}{x-2}$ (els laterals són diferents).",
+        "$(x+1)^2$ és sempre positiu: \\[\n  \\lim_{x\\to -1^-}\\frac{3}{(x+1)^2} = \\frac{3}{0^+} = +\\infty\n  \\qquad\n  \\lim_{x\\to -1^+}\\frac{3}{(x+1)^2} = \\frac{3}{0^+} = +\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to -1}\\dfrac{3}{(x+1)^2}$ (els laterals valen $+\\infty$, que no és un nombre real).",
+        "Si $x&lt;0$, $|x|=-x$; si $x&gt;0$, $|x|=x$: \\[\n  \\lim_{x\\to 0^-}\\frac{x}{|x|} = \\lim_{x\\to 0^-}\\frac{x}{-x} = -1\n  \\qquad\n  \\lim_{x\\to 0^+}\\frac{x}{|x|} = \\lim_{x\\to 0^+}\\frac{x}{x} = 1\n  \\] $\\nexists\\lim\\limits_{x\\to 0}\\dfrac{x}{|x|}$ (els laterals són diferents).",
+        "$(x-3)^2$ és sempre positiu: \\[\n  \\lim_{x\\to 3^-}\\frac{-5}{(x-3)^2} = \\frac{-5}{0^+} = -\\infty\n  \\qquad\n  \\lim_{x\\to 3^+}\\frac{-5}{(x-3)^2} = \\frac{-5}{0^+} = -\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to 3}\\dfrac{-5}{(x-3)^2}$ (els laterals valen $-\\infty$, que no és un nombre real)."
+       ]
+      },
+      {
+       "num": 15,
+       "nivell": 2,
+       "enunciat": "Calcula els límits laterals i determina si el límit en el punt existeix. Factoritza el denominador per estudiar-ne el signe:",
+       "parts": [
+        "$\\displaystyle\\lim_{x\\to 1}\\dfrac{x+2}{x^2-1}$",
+        "$\\displaystyle\\lim_{x\\to-2}\\dfrac{x}{x^2+4x+4}$",
+        "$\\displaystyle\\lim_{x\\to 3}\\dfrac{2x}{9-x^2}$",
+        "$\\displaystyle\\lim_{x\\to 0}\\dfrac{x+1}{x^3-x^2}$"
+       ],
+       "solucio": "",
+       "solucioParts": [
+        "$x^2-1=(x-1)(x+1)$. Prop de $x=1$, $x+1&gt;0$, i el signe el dona $x-1$: \\[\n  \\lim_{x\\to 1^-}\\frac{x+2}{(x-1)(x+1)} = \\frac{3}{0^-\\cdot 2} = \\frac{3}{0^-} = -\\infty\n  \\qquad\n  \\lim_{x\\to 1^+}\\frac{x+2}{(x-1)(x+1)} = \\frac{3}{0^+\\cdot 2} = \\frac{3}{0^+} = +\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to 1}\\dfrac{x+2}{x^2-1}$ (els laterals són diferents).",
+        "$x^2+4x+4=(x+2)^2$, que és sempre positiu: \\[\n  \\lim_{x\\to -2^-}\\frac{x}{(x+2)^2} = \\frac{-2}{0^+} = -\\infty\n  \\qquad\n  \\lim_{x\\to -2^+}\\frac{x}{(x+2)^2} = \\frac{-2}{0^+} = -\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to -2}\\dfrac{x}{x^2+4x+4}$ (els laterals valen $-\\infty$).",
+        "$9-x^2=(3-x)(3+x)$. Prop de $x=3$, $3+x&gt;0$, i el signe el dona $3-x$ (positiu si $x&lt;3$, negatiu si $x&gt;3$): \\[\n  \\lim_{x\\to 3^-}\\frac{2x}{(3-x)(3+x)} = \\frac{6}{0^+} = +\\infty\n  \\qquad\n  \\lim_{x\\to 3^+}\\frac{2x}{(3-x)(3+x)} = \\frac{6}{0^-} = -\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to 3}\\dfrac{2x}{9-x^2}$ (els laterals són diferents).",
+        "$x^3-x^2=x^2(x-1)$. Prop de $x=0$, $x^2&gt;0$ i $x-1&lt;0$, així que el denominador és negatiu pels dos costats: \\[\n  \\lim_{x\\to 0^-}\\frac{x+1}{x^2(x-1)} = \\frac{1}{0^-} = -\\infty\n  \\qquad\n  \\lim_{x\\to 0^+}\\frac{x+1}{x^2(x-1)} = \\frac{1}{0^-} = -\\infty\n  \\] $\\nexists\\lim\\limits_{x\\to 0}\\dfrac{x+1}{x^3-x^2}$ (els laterals valen $-\\infty$)."
+       ]
+      }
+     ]
     }
    ]
   }
