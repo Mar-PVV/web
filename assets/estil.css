@@ -214,13 +214,15 @@ a { color: var(--blau); }
 .peu a { color: var(--suau); }
 
 /* Accés discret al joc «Número secret» (només a batx.html) */
-.joc-ocult { display: inline-block; position: relative; margin-left: 4px; }
+.joc-ocult { display: inline-block; position: relative; margin-left: 8px; }
 .joc-ocult summary {
-  list-style: none; cursor: pointer; padding: 0 6px;
-  color: var(--tenue); border-radius: 6px; user-select: none;
+  list-style: none; cursor: pointer; user-select: none;
+  display: inline-block; padding: 1px 7px; vertical-align: 1px;
+  font-family: var(--titol); font-size: 10px; font-weight: 500; line-height: 1.5;
+  color: var(--tenue); border: 1px solid var(--vora); border-radius: 10px;
 }
 .joc-ocult summary::-webkit-details-marker { display: none; }
-.joc-ocult summary:hover, .joc-ocult[open] summary { color: var(--blau); }
+.joc-ocult summary:hover, .joc-ocult[open] summary { color: var(--blau); border-color: #C8DAE8; }
 .joc-ocult summary:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
 .joc-ocult-menu {
   position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 20;
