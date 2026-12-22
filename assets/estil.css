@@ -213,27 +213,6 @@ a { color: var(--blau); }
 .peu strong { font-family: var(--titol); font-weight: 600; color: var(--suau); }
 .peu a { color: var(--suau); }
 
-/* Accés discret al joc «Número secret» (només a batx.html) */
-.joc-ocult { display: inline-block; position: relative; margin-left: 8px; }
-.joc-ocult summary {
-  list-style: none; cursor: pointer; user-select: none;
-  display: inline-block; padding: 1px 7px; vertical-align: 1px;
-  font-family: var(--titol); font-size: 10px; font-weight: 500; line-height: 1.5;
-  color: var(--tenue); border: 1px solid var(--vora); border-radius: 10px;
-}
-.joc-ocult summary::-webkit-details-marker { display: none; }
-.joc-ocult summary:hover, .joc-ocult[open] summary { color: var(--blau); border-color: #C8DAE8; }
-.joc-ocult summary:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
-.joc-ocult-menu {
-  position: absolute; right: 0; bottom: calc(100% + 10px); z-index: 20;
-  display: flex; flex-direction: column; gap: 8px; padding: 12px;
-  background: var(--blanc); border: 1px solid var(--vora);
-  border-radius: var(--radi-petit); box-shadow: var(--ombra-alta);
-}
-.joc-ocult-menu .boto { white-space: nowrap; justify-content: center; }
-.peu .joc-ocult-menu a { color: var(--text); }
-.peu .joc-ocult-menu a:hover { color: var(--blau); }
-
 @media (max-width: 620px) {
   .embolcall { padding: 0 16px; }
   .hero { padding: 40px 0 28px; }
